@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html class="light" lang="km">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>បន្ទប់សំណួរ - JJ Library</title>
+<link href="https://fonts.googleapis.com/css2?family=Battambang&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "surface": "#f9f9fc", "surface-dim": "#d9dadd", "surface-bright": "#f9f9fc",
+        "surface-container-lowest": "#ffffff", "surface-container-low": "#f3f3f6",
+        "surface-container": "#edeef1", "surface-container-high": "#e8e8eb",
+        "surface-container-highest": "#e2e2e5", "on-surface": "#1a1c1e",
+        "on-surface-variant": "#484555", "inverse-surface": "#2f3133",
+        "inverse-on-surface": "#f0f0f3", "outline": "#797586", "outline-variant": "#c9c4d7",
+        "surface-tint": "#613ede", "primary": "#5e3bdb", "on-primary": "#ffffff",
+        "primary-container": "#7858f5", "on-primary-container": "#fffbff",
+        "inverse-primary": "#cabeff", "secondary": "#005db7", "on-secondary": "#ffffff",
+        "secondary-container": "#4793fd", "on-secondary-container": "#002b5b",
+        "tertiary": "#aa2d32", "on-tertiary": "#ffffff", "tertiary-container": "#cc4548",
+        "on-tertiary-container": "#fffbff", "error": "#ba1a1a", "on-error": "#ffffff",
+        "error-container": "#ffdad6", "on-error-container": "#93000a",
+        "primary-fixed": "#e6deff", "primary-fixed-dim": "#cabeff",
+        "on-primary-fixed": "#1c0062", "on-primary-fixed-variant": "#481bc6",
+        "secondary-fixed": "#d6e3ff", "secondary-fixed-dim": "#a9c7ff",
+        "on-secondary-fixed": "#001b3d", "on-secondary-fixed-variant": "#00468c",
+        "tertiary-fixed": "#ffdad8", "tertiary-fixed-dim": "#ffb3b0",
+        "on-tertiary-fixed": "#410006", "on-tertiary-fixed-variant": "#8c1520",
+        "background": "#f9f9fc", "on-background": "#1a1c1e", "surface-variant": "#e2e2e5"
+      },
+      borderRadius: { "sm": "0.25rem", "DEFAULT": "0.5rem", "md": "0.75rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px" },
+      spacing: { "base": "4px", "xs": "8px", "sm": "12px", "md": "16px", "lg": "24px", "xl": "32px", "container-margin": "20px", "gutter": "16px" },
+      fontFamily: { "plus-jakarta": ["Battambang"] }
+    }
+  }
+}
+</script>
+<style>
+body { -webkit-tap-highlight-color: transparent; scroll-behavior: smooth; font-family: 'Battambang', sans-serif; }
+.material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+.premium-shadow { box-shadow: 0 10px 25px -5px rgba(124, 93, 250, 0.08), 0 8px 20px -6px rgba(124, 93, 250, 0.04); }
+.inner-glow { box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.4); }
+.primary-glow { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 4px 12px rgba(94, 59, 219, 0.2); }
+.hide-scrollbar::-webkit-scrollbar { display: none; } .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.typing-dot { width: 6px; height: 6px; background: #5e3bdb; border-radius: 50%; display: inline-block; animation: blink 1.4s infinite; }
+@keyframes blink { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
+.typing-dot:nth-child(2) { animation-delay: 0.2s; } .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+</style>
+</head>
+<body class="bg-surface-container-low text-on-surface antialiased flex justify-center min-h-screen">
+<div class="w-full max-w-md bg-background relative flex flex-col min-h-screen shadow-2xl border-x border-surface-variant/20 pb-24 overflow-y-auto hide-scrollbar" id="app-shell-container">
+
+<!-- Header -->
+<header class="bg-background flex justify-between items-center px-container-margin py-md w-full sticky top-0 z-40 max-w-md mx-auto">
+<div class="flex items-center gap-sm">
+<a class="w-10 h-10 rounded-full overflow-hidden bg-primary-fixed border-2 border-white shadow-sm transition-transform hover:scale-105 block" href="01-student-profile.html">
+<img id="header-avatar" alt="Student avatar" class="w-full h-full object-cover" src="../images/01-profile-avatar.jpg">
+</a>
+<div>
+<p class="text-[15px]">តេស្តសម្ថភាពរបស់អ្នក</p>
+</div>
+</div>
+<div class="flex gap-xs">
+<button class="p-2 hover:bg-primary/5 rounded-full transition-colors active:scale-95" onclick="toggleSearch()">
+    <span class="material-symbols-outlined text-primary">search</span>
+</button>
+<button onclick="toggleChat()" class="p-2 hover:bg-primary/10 rounded-full transition-colors active:scale-95 group">
+    <span class="material-symbols-outlined text-primary transition-transform group-hover:rotate-12">auto_awesome</span>
+</button>
+</div>
+</header>
+
+<main class="px-container-margin mt-md">
+    <!-- Hero Section -->
+    <section class="mb-xl">
+        <div class="bg-gradient-to-br from-primary to-primary-container p-lg rounded-xl relative overflow-hidden premium-shadow inner-glow text-white">
+            <div class="relative z-10">
+                <h2 class="text-[18px] mb-xs">ប្រឡងតេស្តសាកល្បងសម្ថភាព</h2>
+                <p class="text-[13px] text-white/80 mb-md max-w-[60%]">សូមធ្វើការឆ្លើយសំណួរដោយយកចិត្តទុកដាក់ ប្រកបដោយភាពយុត្តិធម៍ ស្មារតីខ្ពស់ ៕</p>
+                <div class="w-full bg-white/20 h-2 rounded-full overflow-hidden mb-xs">
+                    <div class="bg-white h-full w-[65%] rounded-full shadow-sm"></div>
+                </div>
+                <div class="flex justify-between items-center text-[11px]">
+                    <span>វឌ្ឍនភាព ៦៥%</span>
+                    <span class="">2/5 រួចរាល់</span>
+                </div>
+                <button class="mt-md w-full bg-white text-primary py-2 rounded-xl shadow-md hover:bg-surface-container-lowest transition-all active:scale-[0.98] flex items-center justify-center gap-xs" onclick="location.href='01-student-profile.html'">
+                    <span class="material-symbols-outlined text-[18px]">view_agenda</span> មើលលទ្ធផល
+                </button>
+            </div>
+            <div class="absolute -right-4 -bottom-4 opacity-50 pointer-events-none">
+                <img alt="Owl mascot" class="w-32 h-32 transform rotate-[-10deg]" src="../images/02-owl-mascot.jpg"/>
+            </div>
+        </div>
+    </section>
+
+    <!-- Subject Filters -->
+    <section class="mb-lg overflow-x-auto hide-scrollbar">
+        <div class="flex gap-sm pb-2">
+            <button class="px-md py-xs bg-primary text-on-primary rounded-full text-[11px] shadow-md whitespace-nowrap">កម្រងសំណួរទាំងអស់។</button>
+            <button class="px-md py-xs bg-surface-container-high text-on-surface-variant rounded-full text-[11px] hover:bg-primary/10 transition-colors whitespace-nowrap">ប្រវត្តិសាស្ត្រ</button>
+            <button class="px-md py-xs bg-surface-container-high text-on-surface-variant rounded-full text-[11px] hover:bg-primary/10 transition-colors whitespace-nowrap">ភូមិសាស្ត្រ</button>
+            <button class="px-md py-xs bg-surface-container-high text-on-surface-variant rounded-full text-[11px] hover:bg-primary/10 transition-colors whitespace-nowrap">សីលធម៌-ពលរដ្ឋ</button>
+        </div>
+    </section>
+
+    <!-- Quiz Grid -->
+    <div class="grid grid-cols-1 gap-lg mb-xl">
+        <div class="bg-surface-container-lowest rounded-2xl premium-shadow border border-surface-variant/30 group hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col h-[220px] overflow-hidden">
+    
+    <!-- Top Section: Header & Icon -->
+    <div class="p-md pb-2">
+        <div class="flex items-start justify-between mb-2">
+            <div class="flex items-center gap-3">
+                <!-- Icon Badge -->
+                <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-colors duration-300 shrink-0 shadow-sm">
+                    <span class="material-symbols-outlined text-[24px]">history_edu</span>
+                </div>
+                <!-- Title -->
+                <div class="flex flex-col justify-center">
+                    <h3 class="text-[16px] font-bold text-on-surface leading-tight group-hover:text-primary transition-colors line-clamp-1">តេស្តសំណួរប្រវត្ត</h3>
+                    <span class="text-[11px] text-on-surface-variant/70 mt-0.5 font-medium">កម្រិត · បាក់ឌុប</span>
+                </div>
+            </div>
+            <!-- Category Tag -->
+            <div class="bg-secondary-container/10 text-secondary px-3 py-1.5 rounded-full text-[10px] font-bold border border-secondary/10 shadow-sm">
+                ប្រវត្តិ
+            </div>
+        </div>
+    </div>
+
+    <!-- Middle Section: Symmetrical Stats -->
+    <div class="px-md py-2">
+        <div class="grid grid-cols-2 gap-3">
+            <!-- Score Block -->
+            <div class="bg-surface-container-low/50 rounded-xl p-3 flex flex-col items-center justify-center gap-1 border border-surface-variant/20 hover:border-primary/30 transition-colors">
+                <div class="flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-[18px] text-primary fill-1">star</span>
+                    <span class="text-[16px] font-bold text-on-surface">75</span>
+                </div>
+                <span class="text-[9px] text-on-surface-variant uppercase font-semibold tracking-wider">ពិន្ទុពេញ</span>
+            </div>
+            
+            <!-- Questions Block -->
+            <div class="bg-surface-container-low/50 rounded-xl p-3 flex flex-col items-center justify-center gap-1 border border-surface-variant/20 hover:border-tertiary/30 transition-colors">
+                <div class="flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-[18px] text-tertiary">quiz</span>
+                    <span class="text-[16px] font-bold text-on-surface">5</span>
+                </div>
+                <span class="text-[9px] text-on-surface-variant uppercase font-semibold tracking-wider">ចំនួនសំណួរ</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Section: Full Width Button -->
+    <div class="px-md pb-md pt-2 mt-auto">
+        <button class="w-full bg-primary text-white py-3 rounded-xl text-[13px] font-bold transition-all duration-300 flex items-center justify-center gap-2 shadow-lg shadow-primary/20 hover:bg-primary-container hover:scale-[1.02] active:scale-95">
+            <span class="material-symbols-outlined text-[18px]">play_arrow</span>
+            ចាប់ផ្តើមតេស្ត
+        </button>
+    </div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-lg mb-xl">
+
+    <!-- 1. Mathematics (គណិតវិទ្យា) - Blue Accent -->
+    <div class="bg-surface-container-lowest rounded-2xl premium-shadow border border-surface-variant/30 group hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col h-[220px] overflow-hidden">
+        <div class="p-md pb-2">
+            <div class="flex items-start justify-between mb-2">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center text-blue-600 group-hover:bg-blue-600 group-hover:text-white transition-colors duration-300 shrink-0 shadow-sm">
+                        <span class="material-symbols-outlined text-[24px]">calculate</span>
+                    </div>
+                    <div class="flex flex-col justify-center">
+                        <h3 class="text-[16px] font-bold text-on-surface leading-tight group-hover:text-blue-600 transition-colors line-clamp-1">គណិតវិទ្យា</h3>
+                        <span class="text-[11px] text-on-surface-variant/70 mt-0.5 font-medium">អនុគមន៍ · បាក់ឌុប</span>
+                    </div>
+                </div>
+                <div class="bg-blue-50 text-blue-600 px-3 py-1.5 rounded-full text-[10px] font-bold border border-blue-100 shadow-sm">គណិត</div>
+            </div>
+        </div>
+        <div class="px-md py-2">
+            <div class="grid grid-cols-2 gap-3">
+                <div class="bg-surface-container-low/50 rounded-xl p-3 flex flex-col items-center justify-center gap-1 border border-surface-variant/20">
+                    <div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px] text-blue-600 fill-1">star</span><span class="text-[16px] font-bold text-on-surface">75</span></div>
+                    <span class="text-[9px] text-on-surface-variant uppercase font-semibold tracking-wider">ពិន្ទុពេញ</span>
+                </div>
+                <div class="bg-surface-container-low/50 rounded-xl p-3 flex flex-col items-center justify-center gap-1 border border-surface-variant/20">
+                    <div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px] text-blue-600">quiz</span><span class="text-[16px] font-bold text-on-surface">5 រមាំង</span></div>
+                    <span class="text-[9px] text-on-surface-variant uppercase font-semibold tracking-wider">ចំនួនសំណួរ</span>
+                </div>
+            </div>
+        </div>
+        <div class="px-md pb-md pt-2 mt-auto">
+            <button class="w-full bg-blue-600 text-white py-3 rounded-xl text-[13px] font-bold transition-all duration-300 flex items-center justify-center gap-2 shadow-lg shadow-blue-600/20 hover:bg-blue-700 hover:scale-[1.02] active:scale-95">
+                <span class="material-symbols-outlined text-[18px]">play_arrow</span>ចាប់ផ្តើមតេស្ត
+            </button>
+        </div>
+    </div>
+
+    <!-- 2. Khmer Language (ភាសាខ្មែរ) - Purple Accent -->
+    <div class="bg-surface-container-lowest rounded-2xl premium-shadow border border-surface-variant/30 group hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col h-[220px] overflow-hidden">
+        <div class="p-md pb-2">
+            <div class="flex items-start justify-between mb-2">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 bg-purple-50 rounded-xl flex items-center justify-center text-purple-600 group-hover:bg-purple-600 group-hover:text-white transition-colors duration-300 shrink-0 shadow-sm">
+                        <span class="material-symbols-outlined text-[24px]">menu_book</span>
+                    </div>
+                    <div class="flex flex-col justify-center">
+                        <h3 class="text-[16px] font-bold text-on-surface leading-tight group-hover:text-purple-600 transition-colors line-clamp-1">ភាសាខ្មែរ</h3>
+                        <span class="text-[11px] text-on-surface-variant/70 mt-0.5 font-medium">អក្សរសាស្ត្រ · វេយ្យាករណ៍</span>
+                    </div>
+                </div>
+                <div class="bg-purple-50 text-purple-600 px-3 py-1.5 rounded-full text-[10px] font-bold border border-purple-100 shadow-sm">ខ្មែរ</div>
+            </div>
+        </div>
+        <div class="px-md py-2">
+            <div class="grid grid-cols-2 gap-3">
+                <div class="bg-surface-container-low/50 rounded-xl p-3 flex flex-col items-center justify-center gap-1 border border-surface-variant/20">
+                    <div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px] text-purple-600 fill-1">star</span><span class="text-[16px] font-bold text-on-surface">125</span></div>
+                    <span class="text-[9px] text-on-surface-variant uppercase font-semibold tracking-wider">ពិន្ទុពេញ</span>
+                </div>
+                <div class="bg-surface-container-low/50 rounded-xl p-3 flex flex-col items-center justify-center gap-1 border border-surface-variant/20">
+                    <div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px] text-purple-600">quiz</span><span class="text-[16px] font-bold text-on-surface">1 ប្រធាន</span></div>
+                    <span class="text-[9px] text-on-surface-variant uppercase font-semibold tracking-wider">ចំនួនសំណួរ</span>
+                </div>
+            </div>
+        </div>
+        <div class="px-md pb-md pt-2 mt-auto">
+            <button class="w-full bg-purple-600 text-white py-3 rounded-xl text-[13px] font-bold transition-all duration-300 flex items-center justify-center gap-2 shadow-lg shadow-purple-600/20 hover:bg-purple-700 hover:scale-[1.02] active:scale-95">
+                <span class="material-symbols-outlined text-[18px]">play_arrow</span>ចាប់ផ្តើមតេស្ត
+            </button>
+        </div>
+    </div>
+
+    <!-- 3. Earth Science (ផែនដីវិទ្យា) - Teal Accent -->
+    <div class="bg-surface-container-lowest rounded-2xl premium-shadow border border-surface-variant/30 group hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col h-[220px] overflow-hidden">
+        <div class="p-md pb-2">
+            <div class="flex items-start justify-between mb-2">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 bg-teal-50 rounded-xl flex items-center justify-center text-teal-600 group-hover:bg-teal-600 group-hover:text-white transition-colors duration-300 shrink-0 shadow-sm">
+                        <span class="material-symbols-outlined text-[24px]">public</span>
+                    </div>
+                    <div class="flex flex-col justify-center">
+                        <h3 class="text-[16px] font-bold text-on-surface leading-tight group-hover:text-teal-600 transition-colors line-clamp-1">ផែនដីវិទ្យា</h3>
+                        <span class="text-[11px] text-on-surface-variant/70 mt-0.5 font-medium">ធនធានធម្មជាតិ · បរិស្ថាន</span>
+                    </div>
+                </div>
+                <div class="bg-teal-50 text-teal-600 px-3 py-1.5 rounded-full text-[10px] font-bold border border-teal-100 shadow-sm">ផែនដី</div>
+            </div>
+        </div>
+        <div class="px-md py-2">
+            <div class="grid grid-cols-2 gap-3">
+                <div class="bg-surface-container-low/50 rounded-xl p-3 flex flex-col items-center justify-center gap-1 border border-surface-variant/20">
+                    <div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px] text-teal-600 fill-1">star</span><span class="text-[16px] font-bold text-on-surface">50</span></div>
+                    <span class="text-[9px] text-on-surface-variant uppercase font-semibold tracking-wider">ពិន្ទុពេញ</span>
+                </div>
+                <div class="bg-surface-container-low/50 rounded-xl p-3 flex flex-col items-center justify-center gap-1 border border-surface-variant/20">
+                    <div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px] text-teal-600">quiz</span><span class="text-[16px] font-bold text-on-surface">5</span></div>
+                    <span class="text-[9px] text-on-surface-variant uppercase font-semibold tracking-wider">ចំនួនសំណួរ</span>
+                </div>
+            </div>
+        </div>
+        <div class="px-md pb-md pt-2 mt-auto">
+            <button class="w-full bg-teal-600 text-white py-3 rounded-xl text-[13px] font-bold transition-all duration-300 flex items-center justify-center gap-2 shadow-lg shadow-teal-600/20 hover:bg-teal-700 hover:scale-[1.02] active:scale-95">
+                <span class="material-symbols-outlined text-[18px]">play_arrow</span>ចាប់ផ្តើមតេស្ត
+            </button>
+        </div>
+    </div>
+
+    <!-- 4. Moral-Civic (សីលធម៌-ពលរដ្ឋ) - Indigo Accent -->
+    <div class="bg-surface-container-lowest rounded-2xl premium-shadow border border-surface-variant/30 group hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col h-[220px] overflow-hidden">
+        <div class="p-md pb-2">
+            <div class="flex items-start justify-between mb-2">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 bg-indigo-50 rounded-xl flex items-center justify-center text-indigo-600 group-hover:bg-indigo-600 group-hover:text-white transition-colors duration-300 shrink-0 shadow-sm">
+                        <span class="material-symbols-outlined text-[24px]">balance</span>
+                    </div>
+                    <div class="flex flex-col justify-center">
+                        <h3 class="text-[16px] font-bold text-on-surface leading-tight group-hover:text-indigo-600 transition-colors line-clamp-1">សីលធម៌-ពលរដ្ឋ</h3>
+                        <span class="text-[11px] text-on-surface-variant/70 mt-0.5 font-medium">ច្បាប់ · សិទ្ធិមនុស្ស</span>
+                    </div>
+                </div>
+                <div class="bg-indigo-50 text-indigo-600 px-3 py-1.5 rounded-full text-[10px] font-bold border border-indigo-100 shadow-sm">ពលរដ្ឋ</div>
+            </div>
+        </div>
+        <div class="px-md py-2">
+            <div class="grid grid-cols-2 gap-3">
+                <div class="bg-surface-container-low/50 rounded-xl p-3 flex flex-col items-center justify-center gap-1 border border-surface-variant/20">
+                    <div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px] text-indigo-600 fill-1">star</span><span class="text-[16px] font-bold text-on-surface">75</span></div>
+                    <span class="text-[9px] text-on-surface-variant uppercase font-semibold tracking-wider">ពិន្ទុពេញ</span>
+                </div>
+                <div class="bg-surface-container-low/50 rounded-xl p-3 flex flex-col items-center justify-center gap-1 border border-surface-variant/20">
+                    <div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px] text-indigo-600">quiz</span><span class="text-[16px] font-bold text-on-surface">5</span></div>
+                    <span class="text-[9px] text-on-surface-variant uppercase font-semibold tracking-wider">ចំនួនសំណួរ</span>
+                </div>
+            </div>
+        </div>
+        <div class="px-md pb-md pt-2 mt-auto">
+            <button class="w-full bg-indigo-600 text-white py-3 rounded-xl text-[13px] font-bold transition-all duration-300 flex items-center justify-center gap-2 shadow-lg shadow-indigo-600/20 hover:bg-indigo-700 hover:scale-[1.02] active:scale-95">
+                <span class="material-symbols-outlined text-[18px]">play_arrow</span>ចាប់ផ្តើមតេស្ត
+            </button>
+        </div>
+    </div>
+
+    <!-- 5. English (ភាសាអង់គ្លេស) - Orange Accent -->
+    <div class="bg-surface-container-lowest rounded-2xl premium-shadow border border-surface-variant/30 group hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col h-[220px] overflow-hidden">
+        <div class="p-md pb-2">
+            <div class="flex items-start justify-between mb-2">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 bg-orange-50 rounded-xl flex items-center justify-center text-orange-600 group-hover:bg-orange-600 group-hover:text-white transition-colors duration-300 shrink-0 shadow-sm">
+                        <span class="material-symbols-outlined text-[24px]">translate</span>
+                    </div>
+                    <div class="flex flex-col justify-center">
+                        <h3 class="text-[16px] font-bold text-on-surface leading-tight group-hover:text-orange-600 transition-colors line-clamp-1">ភាសាអង់គ្លេស</h3>
+                        <span class="text-[11px] text-on-surface-variant/70 mt-0.5 font-medium">Grammar · Vocabulary</span>
+                    </div>
+                </div>
+                <div class="bg-orange-50 text-orange-600 px-3 py-1.5 rounded-full text-[10px] font-bold border border-orange-100 shadow-sm">អង់គ្លេស</div>
+            </div>
+        </div>
+        <div class="px-md py-2">
+            <div class="grid grid-cols-2 gap-3">
+                <div class="bg-surface-container-low/50 rounded-xl p-3 flex flex-col items-center justify-center gap-1 border border-surface-variant/20">
+                    <div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px] text-orange-600 fill-1">star</span><span class="text-[16px] font-bold text-on-surface">50</span></div>
+                    <span class="text-[9px] text-on-surface-variant uppercase font-semibold tracking-wider">ពិន្ទុពេញ</span>
+                </div>
+                <div class="bg-surface-container-low/50 rounded-xl p-3 flex flex-col items-center justify-center gap-1 border border-surface-variant/20">
+                    <div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px] text-orange-600">quiz</span><span class="text-[16px] font-bold text-on-surface">4រមាំង</span></div>
+                    <span class="text-[9px] text-on-surface-variant uppercase font-semibold tracking-wider">ចំនួនសំណួរ</span>
+                </div>
+            </div>
+        </div>
+        <div class="px-md pb-md pt-2 mt-auto">
+            <button class="w-full bg-orange-600 text-white py-3 rounded-xl text-[13px] font-bold transition-all duration-300 flex items-center justify-center gap-2 shadow-lg shadow-orange-600/20 hover:bg-orange-700 hover:scale-[1.02] active:scale-95">
+                <span class="material-symbols-outlined text-[18px]">play_arrow</span>ចាប់ផ្តើមតេស្ត
+            </button>
+        </div>
+    </div>
+
+    <!-- 6. Geography (ភូមិវិទ្យា) - Green Accent -->
+    <div class="bg-surface-container-lowest rounded-2xl premium-shadow border border-surface-variant/30 group hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col h-[220px] overflow-hidden">
+        <div class="p-md pb-2">
+            <div class="flex items-start justify-between mb-2">
+                <div class="flex items-center gap-3">
+                    <div class="w-12 h-12 bg-green-50 rounded-xl flex items-center justify-center text-green-600 group-hover:bg-green-600 group-hover:text-white transition-colors duration-300 shrink-0 shadow-sm">
+                        <span class="material-symbols-outlined text-[24px]">map</span>
+                    </div>
+                    <div class="flex flex-col justify-center">
+                        <h3 class="text-[16px] font-bold text-on-surface leading-tight group-hover:text-green-600 transition-colors line-clamp-1">ភូមិវិទ្យា</h3>
+                        <span class="text-[11px] text-on-surface-variant/70 mt-0.5 font-medium">ប្រជាករ · ទីក្រុង</span>
+                    </div>
+                </div>
+                <div class="bg-green-50 text-green-600 px-3 py-1.5 rounded-full text-[10px] font-bold border border-green-100 shadow-sm">ភូមិ</div>
+            </div>
+        </div>
+        <div class="px-md py-2">
+            <div class="grid grid-cols-2 gap-3">
+                <div class="bg-surface-container-low/50 rounded-xl p-3 flex flex-col items-center justify-center gap-1 border border-surface-variant/20">
+                    <div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px] text-green-600 fill-1">star</span><span class="text-[16px] font-bold text-on-surface">75</span></div>
+                    <span class="text-[9px] text-on-surface-variant uppercase font-semibold tracking-wider">ពិន្ទុពេញ</span>
+                </div>
+                <div class="bg-surface-container-low/50 rounded-xl p-3 flex flex-col items-center justify-center gap-1 border border-surface-variant/20">
+                    <div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-[18px] text-green-600">quiz</span><span class="text-[16px] font-bold text-on-surface">5</span></div>
+                    <span class="text-[9px] text-on-surface-variant uppercase font-semibold tracking-wider">ចំនួនសំណួរ</span>
+                </div>
+            </div>
+        </div>
+        <div class="px-md pb-md pt-2 mt-auto">
+            <button class="w-full bg-green-600 text-white py-3 rounded-xl text-[13px] font-bold transition-all duration-300 flex items-center justify-center gap-2 shadow-lg shadow-green-600/20 hover:bg-green-700 hover:scale-[1.02] active:scale-95">
+                <span class="material-symbols-outlined text-[18px]">play_arrow</span>ចាប់ផ្តើមតេស្ត
+            </button>
+        </div>
+    </div>
+
+</div>
+    </div>
+</main>
+
+<!-- Nav -->
+<nav class="fixed bottom-0 left-0 right-0 max-w-md mx-auto w-full z-50 bg-surface-container-lowest flex justify-around items-center px-4 py-2 rounded-t-xl shadow-[0_-4px_20px_rgba(124,93,250,0.08)] border-t border-surface-container">
+    <a class="flex flex-col items-center justify-center bg-primary-fixed/30 text-primary rounded-2xl px-4 py-1.5 scale-95 transition-all duration-200" href="10-study-library-dashboard.html">
+        <div class="flex items-center justify-center w-10 h-10 rounded-full bg-primary/10 transition-all"><span class="material-symbols-outlined text-[24px]">home</span></div>
+        <span class="text-[11px] mt-1"></span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1.5 hover:bg-primary/5 rounded-2xl transition-all duration-200" href="02-study-quizzes.html">
+        <div class="flex items-center justify-center w-10 h-10 rounded-full bg-transparent transition-all"><span class="material-symbols-outlined text-[24px]">quiz</span></div>
+        <span class="text-[11px] mt-1"></span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1.5 hover:bg-primary/5 rounded-2xl transition-all duration-200" href="01-student-profile.html">
+        <div class="flex items-center justify-center w-10 h-10 rounded-full bg-transparent transition-all"><span class="material-symbols-outlined text-[24px]">person</span></div>
+        <span class="text-[11px] mt-1"></span>
+    </a>
+</nav>
+
+</div>
+
+<!-- Chat Overlay -->
+<div id="ai-chat-overlay" class="fixed inset-0 z-[100] bg-background hidden flex flex-col min-h-screen">
+    <header class="sticky top-0 z-50 bg-background/80 flex items-center justify-between px-container-margin py-md w-full border-b border-surface-variant">
+        <div class="flex items-center gap-sm">
+            <div class="relative"><div class="w-10 h-10 rounded-full overflow-hidden bg-primary-fixed flex items-center justify-center"><img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD4Bql0FskCFCJiIgIZ2tt3Z5SObnL2wCPja-81YRk2yNwK6nmefGhMMjPldL5IPqd4-jLq6y7qgHMGw2TwFV2Cv6mESWVIOIiFrZnpoW8TUdUW2t4GJ3jRZsyTWVf0S66bOfOew1tvAMu7PyMh7Et_6wUVK6llbvzAGZ6dfp4Pmvwu8xeRz5Tlg-m8phTLN9xwzYhN0UyVBvq8EJ0y49c0YtBKdeHykycATYOJRv7JUqAOiP7__nxBvE3sDXZbzspNqQmkgXusnCSWog"></div><div class="absolute bottom-0 right-0 w-3 h-3 bg-green-500 border-2 border-background rounded-full"></div></div>
+            <div><h1 class="text-headline-sm text-primary font-bold">JJ-Library</h1><p class="text-label-md text-on-surface-variant flex items-center gap-1"><span class="w-1.5 h-1.5 bg-green-500 rounded-full"></span>JJ-Assistant is online</p></div>
+        </div>
+        <button onclick="toggleChat()" class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-variant/20 transition-all active:scale-95"><span class="material-symbols-outlined text-on-surface-variant">close</span></button>
+    </header>
+    <main id="chat-messages" class="flex-1 overflow-y-auto px-container-margin py-lg space-y-lg no-scrollbar">
+        <div class="flex flex-col items-start max-w-[85%]"><div class="flex items-center gap-xs mb-xs"><span class="text-label-md font-bold text-on-surface">JJ-Assistant</span><span class="text-[10px] text-outline">Just now</span></div><div class="bg-surface-container-lowest text-on-surface p-md rounded-2xl rounded-tl-none border border-outline-variant"><p class="text-body-md leading-relaxed">សួស្តី! តើខ្ញុំអាចជួយអ្វីអ្នកបានខ្លះនៅថ្ងៃនេះ?</p></div></div>
+        <div id="typing-indicator" class="flex flex-col items-start max-w-[85%] hidden"><div class="flex items-center gap-xs mb-xs"><span class="text-label-md font-bold text-on-surface">JJ-Assistant</span></div><div class="bg-surface-container-lowest px-md py-sm rounded-2xl rounded-tl-none border border-outline-variant flex gap-1"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div></div>
+    </main>
+    <footer class="bg-background/95 backdrop-blur-md pb-md"><div class="px-container-margin"><div class="flex items-center gap-xs bg-surface-container-low p-xs rounded-2xl border-2 border-transparent focus-within:border-primary transition-all"><input class="flex-1 bg-transparent border-none focus:ring-0 text-body-md text-on-surface py-2 px-2" id="chat-input" placeholder="Type a message..." type="text"><button onclick="sendMessage()" class="w-10 h-10 bg-primary text-on-primary rounded-xl flex items-center justify-center active:scale-90 transition-transform shadow-lg shadow-primary/20"><span class="material-symbols-outlined">send</span></button></div></div></footer>
+</div>
+
+<script>
+    // Load User Data
+    const user = JSON.parse(localStorage.getItem('jj_user'));
+    if (user) { document.getElementById('header-avatar').src = user.avatar; }
+
+    function toggleChat() { document.getElementById('ai-chat-overlay').classList.toggle('hidden'); }
+    function toggleSearch() { alert('Search feature coming soon!'); } // Placeholder for search
+    
+    async function sendMessage() {
+        const input = document.getElementById('chat-input');
+        const messagesDiv = document.getElementById('chat-messages');
+        const typingIndicator = document.getElementById('typing-indicator');
+        const message = input.value.trim();
+        if (!message) return;
+        const userMsg = document.createElement('div');
+        userMsg.className = 'flex flex-col items-end max-w-[85%] ml-auto';
+        userMsg.innerHTML = `<div class="bg-primary text-on-primary p-md rounded-2xl rounded-tr-none"><p class="text-body-md">${message}</p></div>`;
+        messagesDiv.appendChild(userMsg);
+        input.value = '';
+        typingIndicator.classList.remove('hidden');
+        messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        setTimeout(() => {
+            typingIndicator.classList.add('hidden');
+            const aiMsg = document.createElement('div');
+            aiMsg.className = 'flex flex-col items-start max-w-[85%]';
+            aiMsg.innerHTML = `<div class="flex items-center gap-xs mb-xs"><span class="text-label-md font-bold text-on-surface">JJ-Assistant</span></div><div class="bg-surface-container-lowest text-on-surface p-md rounded-2xl rounded-tl-none border border-outline-variant"><p class="text-body-md">ខ្ញុំកំពុងត្រៀមខ្លួនជួយអ្នក!</p></div>`;
+            messagesDiv.appendChild(aiMsg);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }, 1500);
+    }
+    document.getElementById('chat-input').addEventListener('keypress', function (e) { if (e.key === 'Enter') { sendMessage(); } });
+</script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Get the current filename (e.g., "02-study-quizzes.html")
+        const currentPath = window.location.pathname.split('/').pop();
+        
+        // Select all nav links
+        const navLinks = document.querySelectorAll('nav a');
+        
+        navLinks.forEach(link => {
+            // Get the href of the link
+            const linkHref = link.getAttribute('href');
+            
+            // Check if the link matches the current page
+            if (linkHref === currentPath || (currentPath === '' && linkHref === 'index.html')) {
+                // Apply Active Styles
+                link.classList.add('bg-primary-fixed/30', 'text-primary', 'rounded-2xl', 'scale-95');
+                link.classList.remove('text-on-surface-variant', 'hover:bg-primary/5');
+                
+                // Style the inner circle for active state
+                const iconContainer = link.querySelector('div');
+                if (iconContainer) {
+                    iconContainer.classList.add('bg-primary/10');
+                    iconContainer.classList.remove('bg-transparent');
+                }
+            } else {
+                // Apply Inactive Styles
+                link.classList.remove('bg-primary-fixed/30', 'text-primary', 'rounded-2xl', 'scale-95');
+                link.classList.add('text-on-surface-variant', 'hover:bg-primary/5');
+                
+                // Style the inner circle for inactive state
+                const iconContainer = link.querySelector('div');
+                if (iconContainer) {
+                    iconContainer.classList.remove('bg-primary/10');
+                    iconContainer.classList.add('bg-transparent');
+                }
+            }
+        });
+    });
+</script>
+</body>
+</html>

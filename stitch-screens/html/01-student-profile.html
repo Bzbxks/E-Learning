@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html class="light" lang="km">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>ប្វត្តិរូប - JJ Library</title>
+    <link href="https://fonts.googleapis.com/css2?family=Battambang&family=Inter:wght@400;600;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "surface": "#f9f9fc", "surface-container-low": "#f3f3f6", "surface-container": "#edeef1",
+                "on-surface": "#1a1c1e", "on-surface-variant": "#484555", 
+                // Using CSS variables for dynamic theming
+                "primary": "var(--primary)", "primary-fixed": "var(--primary-fixed)",
+                "secondary": "#005db7", "tertiary": "#aa2d32",
+                "background": "#f9f9fc", "surface-variant": "#e2e2e5", 
+                "error-container": "#ffdad6", "on-error-container": "#93000a"
+              },
+              fontFamily: { "khmer": ["Battambang"], "english": ["Inter", "sans-serif"] }
+            }
+          }
+        }
+    </script>
+    <style>
+
+        
+
+        /* Avatar Placeholder & Upload Zone */
+.avatar-upload-zone { 
+    position: relative; 
+    width: 5rem; height: 5rem; /* Fixed size */
+    border-radius: 9999px; 
+    cursor: pointer; 
+    transition: transform 0.2s ease; 
+    overflow: hidden;
+}
+.avatar-upload-zone:hover { transform: scale(1.05); }
+
+/* The actual image (hidden when empty) */
+#settings-avatar-preview {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; z-index: 10;
+}
+
+/* The Placeholder (visible when no image) */
+#avatar-placeholder {
+    position: absolute; inset: 0; z-index: 5;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    background-color: var(--surface-container-low);
+    border: 2px dashed var(--outline-variant);
+    border-radius: 9999px;
+    transition: all 0.3s ease;
+}
+.avatar-upload-zone:hover #avatar-placeholder {
+    background-color: var(--primary);
+    border-color: transparent;
+}
+.avatar-upload-zone:hover #avatar-placeholder span,
+.avatar-upload-zone:hover #avatar-placeholder p { color: white !important; }
+
+/* Hover Overlay (only visible when image exists) */
+#avatar-overlay {
+    position: absolute; inset: 0; z-index: 20;
+    background: rgba(0,0,0,0.5); border-radius: 9999px;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    opacity: 0; transition: opacity 0.3s ease; pointer-events: none;
+}
+.has-image:hover #avatar-overlay { opacity: 1; pointer-events: auto; }
+
+/* Customize Profile Card Section */
+.customize-profile-card {
+    background-color: var(--surface-container-low);
+    border: 1px solid var(--surface-variant);
+    border-radius: 1.5rem; padding: 1.25rem;
+    margin-top: 1.5rem; space-y: 1rem;
+}
+
+        /* Avatar Placeholder Content */
+.avatar-placeholder-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    background-color: var(--surface-container-low);
+    border-radius: 9999px;
+    transition: all 0.3s ease;
+}
+.avatar-upload-zone:hover .avatar-placeholder-content {
+    background-color: var(--primary);
+}
+.avatar-upload-zone:hover .avatar-placeholder-content span,
+.avatar-upload-zone:hover .avatar-placeholder-content p {
+    color: white !important;
+}
+
+        /* Avatar Upload Zone */
+.avatar-upload-zone { position: relative; cursor: pointer; transition: transform 0.2s ease; }
+.avatar-upload-zone:hover { transform: scale(1.05); }
+.avatar-upload-overlay { 
+    opacity: 0; transition: opacity 0.3s ease; 
+    background: radial-gradient(circle, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.8) 100%);
+}
+.avatar-upload-zone:hover .avatar-upload-overlay { opacity: 1; }
+
+/* Save Button Animation */
+.save-profile-btn { 
+    max-height: 0; opacity: 0; overflow: hidden; padding: 0; margin-top: 0;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.save-profile-btn.visible { 
+    max-height: 60px; opacity: 1; padding: 0.875rem; margin-top: 1rem;
+}
+
+      /* Customize Profile Modal */
+.profile-modal-overlay { transition: opacity 0.3s ease; }
+.profile-modal { transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease; }
+
+/* Toast Notification */
+.toast-notification { 
+    transform: translateY(100px); 
+    opacity: 0; 
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); 
+}
+.toast-notification.show { 
+    transform: translateY(0); 
+    opacity: 1; 
+}
+
+/* Avatar Upload Hover */
+.avatar-upload-zone:hover .avatar-upload-overlay { opacity: 1; }
+.avatar-upload-zone:hover img { transform: scale(1.05); }
+        :root {
+            --primary: #5e3bdb;
+            --primary-fixed: #e6deff;
+            --font-size-base: 16px;
+            --layout-padding: 1.5rem;
+            --layout-gap: 1.5rem;
+        }
+        
+        /* Proportional Font Scaling */
+        html { font-size: var(--font-size-base); }
+        body { 
+            font-family: 'Battambang', sans-serif; 
+            -webkit-tap-highlight-color: transparent; 
+        }
+        .font-eng { font-family: 'Inter', sans-serif; }
+        .premium-shadow { box-shadow: 0 10px 25px -5px rgba(124, 93, 250, 0.08); }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        
+        /* Compact Layout Overrides */
+        body.compact-layout {
+            --layout-padding: 1rem;
+            --layout-gap: 0.75rem;
+        }
+        body.compact-layout section, body.compact-layout > div > main {
+            gap: var(--layout-gap) !important;
+        }
+        body.compact-layout .card-stack-wrapper { height: 140px !important; }
+        body.compact-layout .stack-card { padding: 1rem !important; }
+
+        /* Card Stack Animation */
+        .card-stack-wrapper { position: relative; height: 180px; width: 100%; perspective: 1000px; overflow: visible; border-radius: 1.5rem; }
+        .stack-card {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: white; border-radius: 1.5rem; padding: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06); border: 1px solid #e2e2e5;
+            transform-origin: center center;
+            transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            opacity: 0; z-index: 0; pointer-events: none;
+            display: flex; flex-direction: column; justify-content: space-between;
+        }
+        .stack-card.active { opacity: 1; z-index: 10; transform: translateY(0) scale(1) rotateX(0); pointer-events: auto; }
+        .stack-card.next { opacity: 0; z-index: 5; transform: translateY(30px) scale(0.92) rotateX(-10deg); }
+        .stack-card.prev { opacity: 0; z-index: 0; transform: translateY(-30px) scale(0.92) rotateX(10deg); }
+
+        /* Smooth Expand Transition */
+        .stats-grid { 
+            display: grid; 
+            grid-template-rows: 0fr; 
+            transition: grid-template-rows 0.5s ease-in-out, opacity 0.4s ease-in-out;
+            opacity: 0;
+        }
+        .stats-grid.expanded { 
+            grid-template-rows: 1fr; 
+            opacity: 1; 
+        }
+        .stats-grid-inner { overflow: hidden; }
+
+        /* Settings Panel Transitions */
+        .settings-overlay { transition: opacity 0.3s ease; }
+        .settings-panel { transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        
+        /* Toggle Switch Styling */
+        .toggle-checkbox:checked { right: 0; border-color: var(--primary); }
+        .toggle-checkbox:checked + .toggle-label { background-color: var(--primary); }
+        
+        /* Reduce Motion Preference */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+        }
+        body.reduce-motion *, body.reduce-motion *::before, body.reduce-motion *::after { 
+            animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; 
+        }
+
+        /* Dark Mode Image Handling */
+        .dark img:not(.no-invert) { filter: brightness(0.9) contrast(1.1); }
+        .dark .bg-gradient-to-br { opacity: 0.95; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface flex justify-center min-h-screen">
+<div id="app-container" class="w-full max-w-md bg-background relative flex flex-col min-h-screen shadow-2xl pb-24 overflow-y-auto hide-scrollbar">
+    
+    <!-- Header -->
+    <header class="flex items-center justify-between px-[var(--layout-padding)] py-6 sticky top-0 z-40 bg-background/90 backdrop-blur-md">
+        <div class="flex items-center gap-3">
+            <img id="header-avatar" src="../images/01-profile-avatar.jpg" class="w-10 h-10 rounded-full object-cover border border-surface-variant no-invert">
+            <div>
+                <p class="text-[0.6875rem] text-on-surface-variant font-eng">Welcome back,</p>
+                <h1 id="header-name" class="text-base font-bold text-on-surface font-eng">Student</h1>
+            </div>
+        </div>
+        <button onclick="openSettings()" class="p-2 hover:bg-surface-container-low rounded-full transition-colors">
+            <span class="material-symbols-outlined text-on-surface-variant">settings</span>
+        </button>
+    </header>
+
+    <!-- Main Content -->
+    <main class="px-[var(--layout-padding)] space-y-[var(--layout-gap)] pb-8">
+        
+        <!-- Daily Streak Card -->
+       <!-- ✅ BACLL EXAM COUNTDOWN CARD -->
+<div class="w-full bg-gradient-to-br from-gray-900 to-gray-800 rounded-3xl p-5 text-white shadow-lg relative overflow-hidden group">
+    <!-- Primary Color Glow -->
+    <div class="absolute -right-6 -top-6 w-32 h-32 bg-[var(--primary)]/20 rounded-full blur-2xl group-hover:bg-[var(--primary)]/30 transition-all"></div>
+    
+    <div class="relative z-10 space-y-4">
+        <!-- Header with Calendar Icon -->
+        <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-full bg-[var(--primary)]/20 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[var(--primary)] text-[1.25rem]">calendar_month</span>
+                </div>
+                <span class="text-[0.75rem] font-semibold text-gray-300 font-eng uppercase tracking-wider">BACLL Exam Countdown</span>
+            </div>
+            <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center backdrop-blur-sm border border-white/10">
+                <span class="material-symbols-outlined text-white text-[1.25rem]">arrow_forward</span>
+            </div>
+        </div>
+
+        <!-- Real-Time Countdown Breakdown -->
+        <div class="grid grid-cols-4 gap-3" id="bac-countdown">
+            <div class="bg-white/5 rounded-xl p-3 text-center border border-white/10">
+                <div class="text-[1.75rem] font-bold font-eng leading-none" id="count-days">--</div>
+                <div class="text-[0.625rem] text-gray-400 font-eng mt-1 uppercase">Days</div>
+            </div>
+            <div class="bg-white/5 rounded-xl p-3 text-center border border-white/10">
+                <div class="text-[1.75rem] font-bold font-eng leading-none" id="count-hours">--</div>
+                <div class="text-[0.625rem] text-gray-400 font-eng mt-1 uppercase">Hours</div>
+            </div>
+            <div class="bg-white/5 rounded-xl p-3 text-center border border-white/10">
+                <div class="text-[1.75rem] font-bold font-eng leading-none" id="count-minutes">--</div>
+                <div class="text-[0.625rem] text-gray-400 font-eng mt-1 uppercase">Mins</div>
+            </div>
+            <div class="bg-white/5 rounded-xl p-3 text-center border border-white/10">
+                <div class="text-[1.75rem] font-bold font-eng leading-none" id="count-seconds">--</div>
+                <div class="text-[0.625rem] text-gray-400 font-eng mt-1 uppercase">Secs</div>
+            </div>
+        </div>
+
+        <!-- Combined Khmer Text -->
+        <div class="space-y-1">
+            <p class="text-[0.6875rem] text-gray-300 font-khmer">ប្រឡងបាក់ឌុប នឹងចាប់ផ្តើមនៅថ្ងៃទី ១០ សីហា ២០៦</p>
+            <p class="text-[0.6875rem] text-[var(--primary)] font-khmer font-semibold">សូមអត់ធ្មត់ ខិតខំប្រឹងប្រែង និងត្រៀមខ្លួនឱ្យបានល្អ!</p>
+        </div>
+    </div>
+</div>
+
+        <!-- Unified Animated Stats Section -->
+        <section class="space-y-3">
+            <h3 class="text-base font-bold text-on-surface font-khmer ml-1">Your Progress</h3>
+            
+            <!-- Single Flipping Card -->
+            <div class="card-stack-wrapper shadow-sm border border-surface-variant/50" id="unified-stack">
+                <div class="stack-card active">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 rounded-full bg-[var(--primary)]/10 flex items-center justify-center"><span class="material-symbols-outlined text-[var(--primary)] text-[1.125rem]">quiz</span></div>
+                            <span class="text-[0.8125rem] font-bold text-on-surface font-khmer">Quiz Scores</span>
+                        </div>
+                        <span class="text-[0.625rem] text-outline font-eng">Avg</span>
+                    </div>
+                    <div class="flex items-end gap-1 h-12 mt-2">
+                        <div class="w-1/5 bg-[var(--primary)]/20 rounded-t-sm h-[40%]"></div>
+                        <div class="w-1/5 bg-[var(--primary)]/40 rounded-t-sm h-[60%]"></div>
+                        <div class="w-1/5 bg-[var(--primary)]/60 rounded-t-sm h-[50%]"></div>
+                        <div class="w-1/5 bg-[var(--primary)]/80 rounded-t-sm h-[80%]"></div>
+                        <div class="w-1/5 bg-[var(--primary)] rounded-t-sm h-[92%]"></div>
+                    </div>
+                    <div class="flex justify-between items-center mt-2">
+                        <span class="text-[1.5rem] font-bold text-on-surface font-eng">92%</span>
+                        <span class="text-[0.6875rem] text-green-600 font-eng flex items-center gap-0.5"><span class="material-symbols-outlined text-[0.75rem]">trending_up</span> +5%</span>
+                    </div>
+                </div>
+                <div class="stack-card next">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 rounded-full bg-secondary/10 flex items-center justify-center"><span class="material-symbols-outlined text-secondary text-[1.125rem]">menu_book</span></div>
+                            <span class="text-[0.8125rem] font-bold text-on-surface font-khmer">Lessons Done</span>
+                        </div>
+                    </div>
+                    <div class="flex-1 flex items-center justify-center">
+                        <div class="w-full bg-surface-container-low rounded-full h-3 overflow-hidden">
+                            <div class="bg-secondary h-full rounded-full" style="width: 75%"></div>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center mt-2">
+                        <span class="text-[1.5rem] font-bold text-on-surface font-eng">150</span>
+                        <span class="text-[0.6875rem] text-on-surface-variant font-khmer">of 200 Total</span>
+                    </div>
+                </div>
+                <div class="stack-card prev">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 rounded-full bg-tertiary/10 flex items-center justify-center"><span class="material-symbols-outlined text-tertiary text-[1.125rem]">military_tech</span></div>
+                            <span class="text-[0.8125rem] font-bold text-on-surface font-khmer">Badges Earned</span>
+                        </div>
+                    </div>
+                    <div class="flex-1 flex items-center justify-center gap-2">
+                        <span class="text-[2rem]">🥇</span><span class="text-[2rem]">🥈</span><span class="text-[2rem]">🥉</span>
+                    </div>
+                    <div class="flex justify-between items-center mt-2">
+                        <span class="text-[1.5rem] font-bold text-on-surface font-eng">12</span>
+                        <span class="text-[0.6875rem] text-tertiary font-khmer">New Badge Unlocked!</span>
+                    </div>
+                </div>
+                <div class="stack-card prev">
+                    <div class="flex items-center justify-between mb-2">
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 rounded-full bg-orange-500/10 flex items-center justify-center"><span class="material-symbols-outlined text-orange-500 text-[1.125rem]">timer</span></div>
+                            <span class="text-[0.8125rem] font-bold text-on-surface font-khmer">Today's Focus</span>
+                        </div>
+                    </div>
+                    <div class="flex-1 flex items-center justify-center relative">
+                        <svg class="w-24 h-24 transform -rotate-90">
+                            <circle cx="48" cy="48" r="40" stroke="#f3f3f6" stroke-width="8" fill="none"/>
+                            <circle cx="48" cy="48" r="40" stroke="#f97316" stroke-width="8" fill="none" stroke-dasharray="251.2" stroke-dashoffset="60" stroke-linecap="round"/>
+                        </svg>
+                        <div class="absolute inset-0 flex items-center justify-center flex-col">
+                            <span class="text-[1.25rem] font-bold text-on-surface font-eng">4.5</span>
+                            <span class="text-[0.5625rem] text-on-surface-variant font-eng">Hours</span>
+                        </div>
+                    </div>
+                    <p class="text-[0.6875rem] text-center text-on-surface-variant font-khmer mt-2">Great job! You're on track.</p>
+                </div>
+                <div class="stack-card prev">
+                     <div class="flex items-center justify-between mb-2">
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 rounded-full bg-blue-500/10 flex items-center justify-center"><span class="material-symbols-outlined text-blue-500 text-[1.125rem]">calendar_month</span></div>
+                            <span class="text-[0.8125rem] font-bold text-on-surface font-khmer">Weekly Goal</span>
+                        </div>
+                    </div>
+                    <div class="flex-1 flex flex-col justify-center gap-2">
+                        <div class="flex justify-between text-[0.6875rem] font-eng"><span>Mon-Fri</span><span class="text-[var(--primary)] font-bold">85%</span></div>
+                        <div class="w-full bg-surface-container-low rounded-full h-2"><div class="bg-[var(--primary)] h-full rounded-full" style="width: 85%"></div></div>
+                        <div class="flex justify-between text-[0.6875rem] font-eng"><span>Sat-Sun</span><span class="text-secondary font-bold">40%</span></div>
+                        <div class="w-full bg-surface-container-low rounded-full h-2"><div class="bg-secondary h-full rounded-full" style="width: 40%"></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Toggle Button -->
+            <button id="toggle-stats-btn" onclick="toggleStats()" class="w-full flex items-center justify-center gap-2 text-[var(--primary)] text-[0.8125rem] font-semibold py-3 hover:bg-[var(--primary)]/5 rounded-xl transition-colors font-khmer">
+                <span id="btn-text">មើលប្រវតតិពេញ</span>
+                <span id="btn-icon" class="material-symbols-outlined text-[1.125rem] transition-transform duration-300">expand_more</span>
+            </button>
+
+            <!-- Expanded Vertical List -->
+            <div id="expanded-stats" class="stats-grid">
+                <div class="stats-grid-inner space-y-4 pt-2">
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-surface-variant/50 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-[var(--primary)]/10 flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[var(--primary)] text-[1.5rem]">quiz</span></div>
+                        <div class="flex-1">
+                            <h4 class="text-[0.875rem] font-bold text-on-surface font-khmer">Quiz Scores Average</h4>
+                            <p class="text-[0.75rem] text-on-surface-variant font-khmer mt-0.5">Consistent improvement over last 5 quizzes.</p>
+                            <div class="mt-2 text-[1.25rem] font-bold text-on-surface font-eng">92% <span class="text-[0.75rem] text-green-600 font-normal">↑ 5%</span></div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-surface-variant/50 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-secondary/10 flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-secondary text-[1.5rem]">menu_book</span></div>
+                        <div class="flex-1">
+                            <h4 class="text-[0.875rem] font-bold text-on-surface font-khmer">Lessons Completed</h4>
+                            <p class="text-[0.75rem] text-on-surface-variant font-khmer mt-0.5">You are 75% through your curriculum.</p>
+                            <div class="mt-2 w-full bg-surface-container-low rounded-full h-2"><div class="bg-secondary h-full rounded-full" style="width: 75%"></div></div>
+                            <div class="mt-1 text-right text-[0.75rem] font-eng text-on-surface-variant">150 / 200</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-surface-variant/50 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-tertiary/10 flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-tertiary text-[1.5rem]">military_tech</span></div>
+                        <div class="flex-1">
+                            <h4 class="text-[0.875rem] font-bold text-on-surface font-khmer">Badges & Achievements</h4>
+                            <p class="text-[0.75rem] text-on-surface-variant font-khmer mt-0.5">Keep learning to unlock more rewards!</p>
+                            <div class="mt-2 flex gap-2">
+                                <span class="text-[1.5rem]">🥇</span><span class="text-[1.5rem]">🥈</span><span class="text-[1.5rem]">🥉</span>
+                                <span class="text-[0.75rem] text-tertiary font-bold self-center ml-2 font-khmer">+9 More</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-surface-variant/50 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-orange-500/10 flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-orange-500 text-[1.5rem]">timer</span></div>
+                        <div class="flex-1">
+                            <h4 class="text-[0.875rem] font-bold text-on-surface font-khmer">Focus Time Today</h4>
+                            <p class="text-[0.75rem] text-on-surface-variant font-khmer mt-0.5">You've studied for 4.5 hours today.</p>
+                            <div class="mt-2 text-[1.25rem] font-bold text-on-surface font-eng">4.5 Hours</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-surface-variant/50 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-blue-500/10 flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-blue-500 text-[1.5rem]">calendar_month</span></div>
+                        <div class="flex-1">
+                            <h4 class="text-[0.875rem] font-bold text-on-surface font-khmer">Weekly Goal Progress</h4>
+                            <p class="text-[0.75rem] text-on-surface-variant font-khmer mt-0.5">Weekday performance is excellent.</p>
+                            <div class="mt-2 space-y-1">
+                                <div class="flex justify-between text-[0.6875rem] font-eng"><span>Mon-Fri</span><span class="text-[var(--primary)] font-bold">85%</span></div>
+                                <div class="w-full bg-surface-container-low rounded-full h-1.5"><div class="bg-[var(--primary)] h-full rounded-full" style="width: 85%"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Overall Progress Card -->
+        <section class="bg-white rounded-3xl p-5 shadow-sm border border-surface-variant/50 flex items-center gap-5">
+            <div class="w-20 h-20 rounded-full bg-surface-container-low flex items-center justify-center shrink-0 relative">
+                <span class="text-[2.5rem]">🏆</span>
+                <div class="absolute -bottom-1 -right-1 bg-green-500 text-white text-[0.5625rem] font-bold px-1.5 py-0.5 rounded-full border-2 border-white">Lvl 5</div>
+            </div>
+            <div class="flex-1">
+                <h3 class="text-base font-bold text-on-surface font-khmer mb-1">Overall Progress</h3>
+                <p class="text-[0.75rem] text-on-surface-variant font-khmer leading-relaxed mb-3">Elevate Your Academic Commitment to Excellence.</p>
+                <button class="bg-on-surface text-white text-[0.75rem] font-bold px-4 py-2 rounded-full font-eng hover:bg-black transition-colors">Start Quiz</button>
+            </div>
+        </section>
+
+        <!-- Past Activities -->
+        <section class="space-y-3">
+            <div class="flex items-center justify-between px-1">
+                <h3 class="text-base font-bold text-on-surface font-khmer">Past Activities</h3>
+                <span class="text-[0.6875rem] text-on-surface-variant font-eng">Oct 25 - Nov 2</span>
+            </div>
+            <div class="space-y-3">
+                <div class="bg-white p-4 rounded-2xl shadow-sm border border-surface-variant/30 flex items-center gap-4">
+                    <div class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center text-blue-600"><span class="material-symbols-outlined">directions_run</span></div>
+                    <div class="flex-1">
+                        <h4 class="text-[0.875rem] font-bold text-on-surface font-khmer">History Quiz Completed</h4>
+                        <p class="text-[0.6875rem] text-on-surface-variant font-eng">Score: 92% • 10 Questions</p>
+                    </div>
+                    <span class="text-[0.625rem] text-outline font-eng">2h ago</span>
+                </div>
+                <div class="bg-white p-4 rounded-2xl shadow-sm border border-surface-variant/30 flex items-center gap-4">
+                    <div class="w-10 h-10 rounded-full bg-purple-50 flex items-center justify-center text-purple-600"><span class="material-symbols-outlined">menu_book</span></div>
+                    <div class="flex-1">
+                        <h4 class="text-[0.875rem] font-bold text-on-surface font-khmer">Lesson: WWI History</h4>
+                        <p class="text-[0.6875rem] text-on-surface-variant font-eng">Chapter 4 • Completed</p>
+                    </div>
+                    <span class="text-[0.625rem] text-outline font-eng">Yesterday</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Logout Button -->
+        <button onclick="logout()" class="w-full py-4 mt-4 flex items-center justify-center gap-2 bg-error-container/50 text-on-error-container rounded-2xl font-bold active:scale-95 transition-transform shadow-sm font-khmer text-[0.875rem]">
+            <span class="material-symbols-outlined">exit_to_app</span> Log Out
+        </button>
+    </main>
+
+    <!-- Bottom Nav -->
+    <nav class="fixed bottom-0 left-0 right-0 max-w-md mx-auto w-full z-50 bg-white/90 backdrop-blur-md flex justify-around items-center px-4 py-3 rounded-t-3xl shadow-[0_-4px_20px_rgba(0,0,0,0.05)] border-t border-surface-variant/50">
+        <a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1.5 hover:bg-[var(--primary)]/5 rounded-2xl transition-all duration-200" href="10-study-library-dashboard.html">
+            <span class="material-symbols-outlined text-[1.5rem]">home</span><span class="text-[0.625rem] mt-1 font-khmer">Home</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1.5 hover:bg-[var(--primary)]/5 rounded-2xl transition-all duration-200" href="02-study-quizzes.html">
+            <span class="material-symbols-outlined text-[1.5rem]">quiz</span><span class="text-[0.625rem] mt-1 font-khmer">Quizzes</span>
+        </a>
+        <a class="flex flex-col items-center justify-center text-[var(--primary)] px-4 py-1.5 bg-[var(--primary-fixed)]/50 rounded-2xl transition-all duration-200 scale-95" href="01-student-profile.html">
+            <span class="material-symbols-outlined text-[1.5rem]">person</span><span class="text-[0.625rem] mt-1 font-khmer">Profile</span>
+        </a>
+    </nav>
+
+    <!-- SETTINGS OVERLAY & PANEL -->
+    <div id="settings-overlay" class="fixed inset-0 bg-black/40 z-[60] hidden settings-overlay opacity-0" onclick="closeSettings()"></div>
+    <div id="settings-panel" class="fixed top-0 right-0 bottom-0 w-[80%] max-w-[320px] bg-white dark:bg-gray-900 z-[70] shadow-2xl transform translate-x-full settings-panel overflow-y-auto hide-scrollbar">
+    <div class="p-6 space-y-6">
+        <!-- Panel Header -->
+        <div class="flex items-center justify-between mb-2">
+            <h2 class="text-[1.25rem] font-bold text-on-surface font-khmer">ការកំណត់</h2>
+            <button onclick="closeSettings()" class="p-2 hover:bg-surface-container-low rounded-full">
+                <span class="material-symbols-outlined text-on-surface-variant">close</span>
+            </button>
+        </div>
+
+        <!-- Theme Mode -->
+        <div class="space-y-3">
+            <h3 class="text-[0.75rem] font-bold text-on-surface-variant uppercase tracking-wider font-eng">Appearance</h3>
+            <div class="space-y-2">
+                <label class="flex items-center gap-3 p-3 rounded-xl border border-surface-variant cursor-pointer hover:bg-surface-container-low transition-colors">
+                    <input type="radio" name="theme-mode" value="light" checked onchange="setTheme('light')" class="accent-[var(--primary)] w-4 h-4">
+                    <span class="material-symbols-outlined text-on-surface-variant">light_mode</span>
+                    <span class="text-[0.875rem] font-khmer">Light Mode</span>
+                </label>
+                <label class="flex items-center gap-3 p-3 rounded-xl border border-surface-variant cursor-pointer hover:bg-surface-container-low transition-colors">
+                    <input type="radio" name="theme-mode" value="dark" onchange="setTheme('dark')" class="accent-[var(--primary)] w-4 h-4">
+                    <span class="material-symbols-outlined text-on-surface-variant">dark_mode</span>
+                    <span class="text-[0.875rem] font-khmer">Dark Mode</span>
+                </label>
+                <label class="flex items-center gap-3 p-3 rounded-xl border border-surface-variant cursor-pointer hover:bg-surface-container-low transition-colors">
+                    <input type="radio" name="theme-mode" value="system" onchange="setTheme('system')" class="accent-[var(--primary)] w-4 h-4">
+                    <span class="material-symbols-outlined text-on-surface-variant">computer</span>
+                    <span class="text-[0.875rem] font-khmer">System Default</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- Theme Color Selection -->
+        <div class="space-y-3">
+            <h3 class="text-[0.75rem] font-bold text-on-surface-variant uppercase tracking-wider font-eng">Theme Color</h3>
+            <div class="grid grid-cols-5 gap-3">
+                <button onclick="setAccentColor('#5e3bdb')" class="w-10 h-10 rounded-full bg-[#5e3bdb] ring-2 ring-offset-2 ring-transparent hover:ring-[#5e3bdb] transition-all" aria-label="Purple"></button>
+                <button onclick="setAccentColor('#005db7')" class="w-10 h-10 rounded-full bg-[#005db7] ring-2 ring-offset-2 ring-transparent hover:ring-[#005db7] transition-all" aria-label="Blue"></button>
+                <button onclick="setAccentColor('#10b981')" class="w-10 h-10 rounded-full bg-[#10b981] ring-2 ring-offset-2 ring-transparent hover:ring-[#10b981] transition-all" aria-label="Green"></button>
+                <button onclick="setAccentColor('#f97316')" class="w-10 h-10 rounded-full bg-[#f97316] ring-2 ring-offset-2 ring-transparent hover:ring-[#f97316] transition-all" aria-label="Orange"></button>
+                <button onclick="setAccentColor('#ef4444')" class="w-10 h-10 rounded-full bg-[#ef4444] ring-2 ring-offset-2 ring-transparent hover:ring-[#ef4444] transition-all" aria-label="Red"></button>
+            </div>
+        </div>
+
+        <!-- Font Size -->
+        <div class="space-y-3">
+            <h3 class="text-[0.75rem] font-bold text-on-surface-variant uppercase tracking-wider font-eng">Font Size</h3>
+            <div class="flex bg-surface-container-low rounded-xl p-1">
+                <button onclick="setFontSize('small')" class="flex-1 py-2 text-[0.75rem] font-bold rounded-lg transition-all font-eng" id="fs-small">Small</button>
+                <button onclick="setFontSize('medium')" class="flex-1 py-2 text-[0.75rem] font-bold rounded-lg bg-white shadow-sm text-[var(--primary)] transition-all font-eng" id="fs-medium">Medium</button>
+                <button onclick="setFontSize('large')" class="flex-1 py-2 text-[0.75rem] font-bold rounded-lg transition-all font-eng" id="fs-large">Large</button>
+            </div>
+        </div>
+
+        <!-- Layout Density -->
+        <div class="space-y-3">
+            <h3 class="text-[0.75rem] font-bold text-on-surface-variant uppercase tracking-wider font-eng">Layout</h3>
+            <div class="flex bg-surface-container-low rounded-xl p-1">
+                <button onclick="setLayout('compact')" class="flex-1 py-2 text-[0.75rem] font-bold rounded-lg transition-all font-khmer" id="layout-compact">Compact</button>
+                <button onclick="setLayout('comfortable')" class="flex-1 py-2 text-[0.75rem] font-bold rounded-lg bg-white shadow-sm text-[var(--primary)] transition-all font-khmer" id="layout-comfortable">Comfortable</button>
+            </div>
+        </div>
+
+        <!-- Toggles -->
+        <div class="space-y-4 pt-2">
+            <div class="flex items-center justify-between">
+                <span class="text-[0.875rem] font-khmer">Animations</span>
+                <div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+                    <input type="checkbox" id="toggle-animation" checked onchange="toggleAnimation(this)" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer transition-all duration-300 left-0 border-gray-300"/>
+                    <label for="toggle-animation" class="toggle-label block overflow-hidden h-6 rounded-full bg-gray-300 cursor-pointer transition-colors duration-300"></label>
+                </div>
+            </div>
+            <div class="flex items-center justify-between">
+                <span class="text-[0.875rem] font-khmer">Reduce Motion</span>
+                <div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+                    <input type="checkbox" id="toggle-motion" onchange="toggleMotion(this)" class="toggle-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 appearance-none cursor-pointer transition-all duration-300 left-0 border-gray-300"/>
+                    <label for="toggle-motion" class="toggle-label block overflow-hidden h-6 rounded-full bg-gray-300 cursor-pointer transition-colors duration-300"></label>
+                </div>
+            </div>
+        </div>
+
+  <!-- ✅ CUSTOMIZE PROFILE CARD SECTION (Cleaned & Fixed) -->
+<div class="customize-profile-card space-y-4">
+    <h3 class="text-[0.75rem] font-bold text-on-surface-variant uppercase tracking-wider font-eng">Customize Profile</h3>
+    
+    <!-- Avatar Upload Zone -->
+    <div class="flex justify-center">
+        <div id="avatar-zone" class="avatar-upload-zone" onclick="document.getElementById('settings-avatar-input').click()">
+            <img id="settings-avatar-preview" src="" class="hidden">
+            
+            <div id="avatar-placeholder">
+                <span class="material-symbols-outlined text-on-surface-variant text-[2rem] mb-1">add_a_photo</span>
+                <p class="text-[0.625rem] font-bold text-on-surface-variant font-eng">Upload Photo</p>
+            </div>
+
+            <div id="avatar-overlay">
+                <span class="material-symbols-outlined text-white text-[1.75rem]">edit</span>
+                <span class="text-[0.625rem] text-white font-eng mt-0.5">Change</span>
+            </div>
+            
+            <input type="file" id="settings-avatar-input" accept="image/*" capture="environment" class="hidden" onchange="previewSettingsAvatar(this)">
+        </div>
+    </div>
+
+    <!-- Display Name Input WITH Label -->
+    <div class="space-y-1.5">
+        <label class="text-[0.6875rem] font-bold text-on-surface-variant font-eng ml-1">Display Name</label>
+        <input type="text" id="settings-name-input" maxlength="30" placeholder="Enter your name..." 
+            class="w-full bg-white dark:bg-gray-900 border border-surface-variant focus:border-[var(--primary)] rounded-xl px-3 py-2.5 text-[0.8125rem] font-khmer outline-none transition-colors"
+            oninput="validateSettingsName(this)">
+        <p id="settings-name-error" class="text-[0.625rem] text-red-500 font-khmer hidden ml-1">2-30 chars, letters & numbers only.</p>
+    </div>
+
+    <!-- ✅ SINGLE SAVE BUTTON (Correctly Placed Inside Card) -->
+    <button id="save-settings-profile-btn" onclick="saveSettingsProfile()" disabled
+        class="save-profile-btn w-full bg-[var(--primary)] text-white font-bold rounded-xl shadow-lg shadow-[var(--primary)]/20 active:scale-95 transition-all font-khmer disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100 flex items-center justify-center gap-2">
+        <span>Save Changes</span>
+    </button>
+</div>
+
+<script>
+
+    // ✅ BACLL EXAM COUNTDOWN LOGIC
+const BACLL_EXAM_DATE = new Date('2026-08-10T07:00:00+07:00').getTime(); // 7:00 AM ICT
+let countdownInterval;
+
+function updateBacCountdown() {
+    const now = Date.now();
+    const distance = BACLL_EXAM_DATE - now;
+
+    if (distance <= 0) {
+        // Exam has started/passed
+        document.getElementById('count-days').innerText = '00';
+        document.getElementById('count-hours').innerText = '00';
+        document.getElementById('count-minutes').innerText = '00';
+        document.getElementById('count-seconds').innerText = '00';
+        clearInterval(countdownInterval);
+        return;
+    }
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    document.getElementById('count-days').innerText = String(days).padStart(2, '0');
+    document.getElementById('count-hours').innerText = String(hours).padStart(2, '0');
+    document.getElementById('count-minutes').innerText = String(minutes).padStart(2, '0');
+    document.getElementById('count-seconds').innerText = String(seconds).padStart(2, '0');
+}
+
+// Start real-time countdown
+function startBacCountdown() {
+    updateBacCountdown(); // Initial call
+    countdownInterval = setInterval(updateBacCountdown, 1000); // Update every second
+}
+
+// Call this in your DOMContentLoaded or initialization
+startBacCountdown();
+
+    // ==========================================
+// UNIFIED SETTINGS & PROFILE LOGIC
+// ==========================================
+
+let savedScrollY = 0;
+let settingsTempAvatar = '';
+let settingsTempName = '';
+let hasSettingsChanges = false;
+
+// Open Settings Panel (Unified)
+function openSettings() {
+    const overlay = document.getElementById('settings-overlay');
+    const panel = document.getElementById('settings-panel');
+    const appContainer = document.getElementById('app-container');
+    
+    // Save scroll position and lock background
+    savedScrollY = window.scrollY;
+    appContainer.style.position = 'fixed';
+    appContainer.style.top = `-${savedScrollY}px`;
+    appContainer.style.width = '100%';
+    appContainer.style.overflow = 'hidden';
+    
+    // ✅ Initialize Profile Fields
+    const currentUser = JSON.parse(localStorage.getItem('jj_user')) || {};
+    settingsTempAvatar = currentUser.avatar || ''; 
+    settingsTempName = currentUser.name || '';
+    
+    const zone = document.getElementById('avatar-zone');
+    const imgEl = document.getElementById('settings-avatar-preview');
+    const placeholderEl = document.getElementById('avatar-placeholder');
+    
+    if (settingsTempAvatar) {
+        imgEl.src = settingsTempAvatar;
+        imgEl.classList.remove('hidden');
+        placeholderEl.classList.add('hidden');
+        zone.classList.add('has-image');
+    } else {
+        imgEl.src = '';
+        imgEl.classList.add('hidden');
+        placeholderEl.classList.remove('hidden');
+        zone.classList.remove('has-image');
+    }
+    
+    document.getElementById('settings-name-input').value = settingsTempName;
+    document.getElementById('settings-name-error').classList.add('hidden');
+    hasSettingsChanges = false;
+    updateSaveButtonVisibility();
+    
+    // Show panel
+    overlay.classList.remove('hidden');
+    void overlay.offsetWidth;
+    overlay.classList.remove('opacity-0');
+    panel.classList.remove('translate-x-full');
+}
+
+function closeSettings() {
+    const overlay = document.getElementById('settings-overlay');
+    const panel = document.getElementById('settings-panel');
+    const appContainer = document.getElementById('app-container');
+    
+    overlay.classList.add('opacity-0');
+    panel.classList.add('translate-x-full');
+    
+    // ✅ Medium speed: 400ms instead of 300ms
+    setTimeout(() => {
+        overlay.classList.add('hidden');
+        appContainer.style.position = '';
+        appContainer.style.top = '';
+        appContainer.style.width = '';
+        appContainer.style.overflow = '';
+        window.scrollTo(0, savedScrollY);
+    }, 400);
+}
+// Avatar Upload
+function previewSettingsAvatar(input) {
+    if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            settingsTempAvatar = e.target.result;
+            
+            const zone = document.getElementById('avatar-zone');
+            const imgEl = document.getElementById('settings-avatar-preview');
+            const placeholderEl = document.getElementById('avatar-placeholder');
+            
+            imgEl.src = settingsTempAvatar;
+            imgEl.classList.remove('hidden');
+            placeholderEl.classList.add('hidden');
+            zone.classList.add('has-image');
+            
+            markSettingsChanged();
+        };
+        reader.readAsDataURL(input.files[0]);
+    }
+}
+
+// Name Validation
+function validateSettingsName(input) {
+    const value = input.value.trim();
+    const errorEl = document.getElementById('settings-name-error');
+    const hasInvalidChars = /[^\p{L}\p{N}\s]/u.test(value) || /\p{Emoji}/u.test(value);
+    
+    if (hasInvalidChars || value.length < 2 || value.length > 30) {
+        errorEl.classList.remove('hidden');
+        return;
+    }
+    errorEl.classList.add('hidden');
+    settingsTempName = value;
+    markSettingsChanged();
+}
+
+// Check for Changes
+function markSettingsChanged() {
+    const currentUser = JSON.parse(localStorage.getItem('jj_user')) || {};
+    const nameChanged = settingsTempName !== (currentUser.name || '');
+    const avatarChanged = settingsTempAvatar !== (currentUser.avatar || '');
+    hasSettingsChanges = nameChanged || avatarChanged;
+    updateSaveButtonVisibility();
+}
+
+// Update Save Button Visibility
+function updateSaveButtonVisibility() {
+    const btn = document.getElementById('save-settings-profile-btn');
+    const nameValid = settingsTempName.length >= 2 && settingsTempName.length <= 30 && 
+                      !/[^\p{L}\p{N}\s]/u.test(settingsTempName) && 
+                      !/\p{Emoji}/u.test(settingsTempName);
+    
+    btn.disabled = !(hasSettingsChanges && nameValid);
+    if (hasSettingsChanges && nameValid) {
+        btn.classList.add('visible');
+    } else {
+        btn.classList.remove('visible');
+    }
+}
+
+// Save Profile Changes
+function saveSettingsProfile() {
+    const btn = document.getElementById('save-settings-profile-btn');
+    btn.classList.add('loading');
+    btn.disabled = true;
+    
+    // Simulate save delay then auto-close
+    setTimeout(() => {
+        // Save to localStorage
+        const userData = JSON.parse(localStorage.getItem('jj_user')) || {};
+        userData.avatar = settingsTempAvatar;
+        userData.name = settingsTempName;
+        delete userData.grade;
+        localStorage.setItem('jj_user', JSON.stringify(userData));
+        
+        // Update header in real-time
+        document.getElementById('header-name').innerText = settingsTempName;
+        document.getElementById('header-avatar').src = settingsTempAvatar;
+        
+        // Reset button state
+        btn.classList.remove('loading');
+        hasSettingsChanges = false;
+        updateSaveButtonVisibility();
+        
+        // ✅ Auto-close settings panel immediately (no toast)
+        closeSettings();
+        
+    }, 800);
+}
+// Toast Notification
+function showToast() {
+    const toast = document.getElementById('save-toast');
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2500);
+}
+
+// ==========================================
+// OTHER SETTINGS FUNCTIONS
+// ==========================================
+
+function setTheme(mode) {
+    const html = document.documentElement;
+    localStorage.setItem('jj_theme_mode', mode);
+    if (mode === 'dark') {
+        html.classList.add('dark'); html.classList.remove('light');
+    } else if (mode === 'light') {
+        html.classList.add('light'); html.classList.remove('dark');
+    } else {
+        if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+            html.classList.add('dark'); html.classList.remove('light');
+        } else {
+            html.classList.add('light'); html.classList.remove('dark');
+        }
+    }
+}
+
+function setAccentColor(color) {
+    document.documentElement.style.setProperty('--primary', color);
+    const hex = color.replace('#', '');
+    const r = parseInt(hex.substr(0, 2), 16);
+    const g = parseInt(hex.substr(2, 2), 16);
+    const b = parseInt(hex.substr(4, 2), 16);
+    document.documentElement.style.setProperty('--primary-fixed', `rgba(${r}, ${g}, ${b}, 0.15)`);
+    localStorage.setItem('jj_accent_color', color);
+}
+
+function setFontSize(size) {
+    const root = document.documentElement;
+    ['fs-small', 'fs-medium', 'fs-large'].forEach(id => {
+        document.getElementById(id).classList.remove('bg-white', 'shadow-sm', 'text-[var(--primary)]');
+    });
+    document.getElementById(`fs-${size}`).classList.add('bg-white', 'shadow-sm', 'text-[var(--primary)]');
+    
+    if (size === 'small') root.style.setProperty('--font-size-base', '14px');
+    else if (size === 'medium') root.style.setProperty('--font-size-base', '16px');
+    else root.style.setProperty('--font-size-base', '18px');
+    
+    localStorage.setItem('jj_font_size', size);
+}
+
+function setLayout(density) {
+    const body = document.body;
+    const btnCompact = document.getElementById('layout-compact');
+    const btnComfortable = document.getElementById('layout-comfortable');
+    
+    if (density === 'compact') {
+        body.classList.add('compact-layout');
+        btnCompact.classList.add('bg-white', 'shadow-sm', 'text-[var(--primary)]');
+        btnComfortable.classList.remove('bg-white', 'shadow-sm', 'text-[var(--primary)]');
+    } else {
+        body.classList.remove('compact-layout');
+        btnComfortable.classList.add('bg-white', 'shadow-sm', 'text-[var(--primary)]');
+        btnCompact.classList.remove('bg-white', 'shadow-sm', 'text-[var(--primary)]');
+    }
+    localStorage.setItem('jj_layout', density);
+}
+
+function toggleAnimation(el) {
+    localStorage.setItem('jj_animations', el.checked);
+    if (!el.checked) {
+        document.body.classList.add('reduce-motion');
+    } else if (!document.getElementById('toggle-motion').checked) {
+        document.body.classList.remove('reduce-motion');
+    }
+}
+
+function toggleMotion(el) {
+    localStorage.setItem('jj_reduce_motion', el.checked);
+    if (el.checked) {
+        document.body.classList.add('reduce-motion');
+        document.getElementById('toggle-animation').checked = false;
+        localStorage.setItem('jj_animations', 'false');
+    } else {
+        document.body.classList.remove('reduce-motion');
+    }
+}
+
+// ==========================================
+// APP INITIALIZATION
+// ==========================================
+
+document.addEventListener('DOMContentLoaded', function() {
+    // Smart Nav Highlighter
+    const currentPath = window.location.pathname.split('/').pop();
+    document.querySelectorAll('nav a').forEach(link => {
+        const linkHref = link.getAttribute('href');
+        if (linkHref === currentPath || (currentPath === '' && linkHref === 'index.html')) {
+            link.classList.add('text-[var(--primary)]', 'bg-[var(--primary-fixed)]/50', 'rounded-2xl', 'scale-95');
+            link.classList.remove('text-on-surface-variant', 'hover:bg-[var(--primary)]/5');
+        } else {
+            link.classList.remove('text-[var(--primary)]', 'bg-[var(--primary-fixed)]/50', 'rounded-2xl', 'scale-95');
+            link.classList.add('text-on-surface-variant', 'hover:bg-[var(--primary)]/5');
+        }
+    });
+
+    // Check Login Status
+    const user = JSON.parse(localStorage.getItem('jj_user'));
+    const headerName = document.getElementById('header-name');
+    const headerAvatar = document.getElementById('header-avatar');
+    if (user) {
+        headerName.innerText = user.name;
+        headerAvatar.src = user.avatar;
+    } else {
+        window.location.href = 'login.html';
+    }
+
+    // Initialize Saved Preferences
+    const savedTheme = localStorage.getItem('jj_theme_mode') || 'light';
+    const themeRadio = document.querySelector(`input[name="theme-mode"][value="${savedTheme}"]`);
+    if (themeRadio) themeRadio.checked = true;
+    setTheme(savedTheme);
+
+    const savedColor = localStorage.getItem('jj_accent_color');
+    if (savedColor) setAccentColor(savedColor);
+
+    const savedSize = localStorage.getItem('jj_font_size') || 'medium';
+    setFontSize(savedSize);
+
+    const savedLayout = localStorage.getItem('jj_layout') || 'comfortable';
+    setLayout(savedLayout);
+
+    const savedAnim = localStorage.getItem('jj_animations');
+    if (savedAnim === 'false') {
+        document.getElementById('toggle-animation').checked = false;
+        document.body.classList.add('reduce-motion');
+    }
+
+    const savedMotion = localStorage.getItem('jj_reduce_motion');
+    if (savedMotion === 'true') {
+        document.getElementById('toggle-motion').checked = true;
+        document.body.classList.add('reduce-motion');
+    }
+
+    // Start Card Stack Animation
+    setTimeout(startUnifiedStack, 500);
+});
+
+// Card Stack Animation
+let stackInterval;
+function startUnifiedStack() {
+    const container = document.getElementById('unified-stack');
+    if (!container) return;
+    const cards = Array.from(container.querySelectorAll('.stack-card'));
+    let currentIndex = 0;
+    clearInterval(stackInterval);
+    stackInterval = setInterval(() => {
+        cards.forEach(c => c.classList.remove('active', 'next', 'prev'));
+        const activeIdx = currentIndex;
+        const nextIdx = (currentIndex + 1) % cards.length;
+        const prevIdx = (currentIndex - 1 + cards.length) % cards.length;
+        cards[activeIdx].classList.add('active');
+        cards[nextIdx].classList.add('next');
+        cards[prevIdx].classList.add('prev');
+        currentIndex = nextIdx;
+    }, 2000);
+}
+
+// Toggle Stats Expand/Collapse
+function toggleStats() {
+    const expandedSection = document.getElementById('expanded-stats');
+    const btnText = document.getElementById('btn-text');
+    const btnIcon = document.getElementById('btn-icon');
+    const isExpanded = expandedSection.classList.contains('expanded');
+    if (isExpanded) {
+        expandedSection.classList.remove('expanded');
+        btnText.innerText = "មើលប្រវត្តិពេញ";
+        btnIcon.style.transform = "rotate(0deg)";
+        setTimeout(startUnifiedStack, 500);
+    } else {
+        clearInterval(stackInterval);
+        expandedSection.classList.add('expanded');
+        btnText.innerText = "បិទ";
+        btnIcon.style.transform = "rotate(180deg)";
+    }
+}
+
+function logout() { localStorage.removeItem('jj_user'); window.location.reload(); }
+</script>
+</body>
+</html>

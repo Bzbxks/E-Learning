@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>ចូលប្រើប្រាស់ - JJ Library</title>
+    <link href="https://fonts.googleapis.com/css2?family=Battambang&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+          theme: {
+            extend: {
+              colors: { "primary": "#5e3bdb", "primary-container": "#7858f5", "surface-container-low": "#f3f3f6" },
+              fontFamily: { "sans": ["Battambang", "sans-serif"] }
+            }
+          }
+        }
+    </script>
+    <style>
+        body { font-family: 'Battambang', sans-serif; background: #f9f9fc; }
+        .upload-trigger { cursor: pointer; transition: transform 0.2s; }
+        .upload-trigger:hover { transform: scale(1.05); }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen p-5 relative">
+    
+    <!-- Clean Header (No Back Button) -->
+    <header class="w-full max-w-sm text-center mb-6">
+        <h1 class="text-[24px] font-bold text-gray-800">សូមស្វាគមន៍!</h1>
+        <p class="text-gray-500 text-sm mt-1">សូមបញ្ចូលឈ្មោះ និងរូបភាពរបស់អ្នក។</p>
+    </header>
+
+    <div class="w-full max-w-sm bg-white p-8 rounded-3xl shadow-2xl text-center space-y-6">
+        <!-- Profile Picture Upload -->
+        <div class="flex justify-center">
+            <div class="relative group upload-trigger" onclick="document.getElementById('file-upload').click()">
+                <img id="preview-img" src="https://ui-avatars.com/api/?name=User&background=random" 
+                     class="w-24 h-24 rounded-full border-4 border-primary/20 object-cover shadow-lg">
+                <div class="absolute inset-0 bg-black/40 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                    <span class="material-symbols-outlined text-white text-[32px]">add_a_photo</span>
+                </div>
+                <div class="absolute -bottom-1 -right-1 bg-primary text-white text-[10px] px-2 py-0.5 rounded-full border-2 border-white">Required</div>
+            </div>
+            <input type="file" id="file-upload" accept="image/*" class="hidden" onchange="previewImage(this)">
+        </div>
+
+        <form onsubmit="handleGuestLogin(event)" class="space-y-4">
+            <div class="relative">
+                <span class="material-symbols-outlined absolute left-4 top-3.5 text-gray-400">person</span>
+                <input type="text" id="guest-name" required placeholder="ឈ្មោះរបស់អ្នក..." 
+                    class="w-full bg-surface-container-low border-none rounded-xl py-3 pl-12 pr-4 text-left text-lg focus:ring-2 focus:ring-primary outline-none">
+            </div>
+            
+            <button type="submit" class="w-full bg-[#5e3bdb] hover:bg-[#7858f5] text-white font-bold py-4 rounded-xl shadow-lg shadow-[#5e3bdb]/20 active:scale-95 transition-all block">
+                ចូលប្រើប្រាស់
+            </button>
+        </form>
+    </div>
+
+    <!-- Bottom Navigation / Return Link -->
+    <nav class="fixed bottom-0 left-0 right-0 max-w-md mx-auto w-full z-50 bg-surface-container-lowest flex justify-center items-center px-4 py-4 rounded-t-xl shadow-[0_-4px_20px_rgba(124,93,250,0.08)] border-t border-surface-variant">
+        <a href="10-study-library-dashboard.html" class="flex items-center gap-2 text-on-surface-variant hover:text-primary transition-colors">
+            <span class="material-symbols-outlined">home</span>
+            <span class="text-[12px] font-semibold">Return to Home</span>
+        </a>
+    </nav>
+
+    <script>
+        let base64Image = "https://ui-avatars.com/api/?name=User&background=random";
+        function previewImage(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('preview-img').src = e.target.result;
+                    base64Image = e.target.result;
+                }
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+        function handleGuestLogin(e) {
+            e.preventDefault();
+            const name = document.getElementById('guest-name').value.trim();
+            if (!name) return;
+            const userData = { name: name, avatar: base64Image, id: 'guest_' + Date.now(), type: 'guest' };
+            localStorage.setItem('jj_user', JSON.stringify(userData));
+            window.location.href = '01-student-profile.html';
+        }
+    </script>
+</body>
+</html>

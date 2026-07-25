@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html class="light" lang="km">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>លទ្ធលប្រឡង - JJ Library</title>
+    <link href="https://fonts.googleapis.com/css2?family=Battambang&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface": "#f9f9fc", "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f3f3f6", "surface-container": "#edeef1",
+                        "on-surface": "#1a1c1e", "on-surface-variant": "#484555",
+                        "primary": "#5e3bdb", "on-primary": "#ffffff",
+                        "secondary": "#005db7", "tertiary": "#aa2d32",
+                        "error": "#ba1a1a", "on-error": "#ffffff",
+                        "background": "#f9f9fc"
+                    },
+                    fontFamily: { khmer: ["Battambang"] }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Battambang', sans-serif; -webkit-tap-highlight-color: transparent; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        /* Accordion Animation */
+        .accordion-content { 
+            max-height: 0; 
+            overflow: hidden; 
+            transition: max-height 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); 
+        }
+        .accordion-content.open { max-height: 500px; }
+        .chevron { transition: transform 0.3s ease; }
+        .chevron.rotate { transform: rotate(180deg); }
+    </style>
+</head>
+<body class="bg-surface-container-low text-on-surface antialiased flex justify-center min-h-screen">
+<div class="w-full max-w-md bg-background relative flex flex-col min-h-screen shadow-2xl pb-24 overflow-y-auto hide-scrollbar">
+    
+    <!-- Header -->
+    <header class="sticky top-0 z-40 bg-background/95 backdrop-blur-md px-[20px] py-[16px] w-full border-b border-[#e2e2e5]/30 flex items-center gap-sm">
+        <button onclick="history.back()" class="p-2 hover:bg-primary/5 rounded-full transition-colors active:scale-95">
+            <span class="material-symbols-outlined text-on-surface-variant">arrow_back</span>
+        </button>
+        <h1 class="text-[18px] font-bold text-on-surface">លទធផលប្រឡង</h1>
+    </header>
+
+    <main class="px-[20px] mt-[16px] space-y-[24px]">
+        
+        <!-- Loading State -->
+        <div id="loading-state" class="flex flex-col items-center justify-center py-[60px]">
+            <div class="w-10 h-10 border-4 border-primary/20 border-t-primary rounded-full animate-spin mb-4"></div>
+            <p class="text-on-surface-variant text-[14px]">កំពុងទាញយកលទ្ធផល...</p>
+        </div>
+
+        <!-- Results Content (Hidden initially) -->
+        <div id="results-content" class="hidden space-y-[24px]">
+            
+            <!-- Grade Hero Card -->
+            <div id="grade-card" class="rounded-2xl p-[24px] text-white shadow-xl flex flex-col items-center text-center relative overflow-hidden">
+                <div class="absolute inset-0 opacity-10 pointer-events-none">
+                    <span class="material-symbols-outlined text-[120px] absolute -right-4 -bottom-4">school</span>
+                </div>
+                
+                <span class="text-[12px] uppercase tracking-widest opacity-80 mb-1">ពិន្ទុសរុប</span>
+                <div class="text-[56px] font-bold leading-none mb-2" id="score-display">--</div>
+                
+                <!-- BACLL Grade Badge -->
+                <div id="grade-badge" class="bg-white/20 backdrop-blur-sm px-4 py-1.5 rounded-full text-[18px] font-bold border border-white/30 mb-4">
+                    --
+                </div>
+                
+                <p id="grade-message" class="text-[13px] opacity-90 max-w-[80%]">--</p>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="grid grid-cols-3 gap-[12px]">
+                <div class="bg-surface-container-lowest rounded-xl p-[16px] text-center border border-[#e2e2e5]/50">
+                    <div class="text-[24px] font-bold text-primary mb-1" id="stat-correct">0</div>
+                    <div class="text-[10px] text-on-surface-variant uppercase font-semibold">ចម្លើយត្ូវ</div>
+                </div>
+                <div class="bg-surface-container-lowest rounded-xl p-[16px] text-center border border-[#e2e2e5]/50">
+                    <div class="text-[24px] font-bold text-error mb-1" id="stat-wrong">0</div>
+                    <div class="text-[10px] text-on-surface-variant uppercase font-semibold">ចម្លើយខុស</div>
+                </div>
+                <div class="bg-surface-container-lowest rounded-xl p-[16px] text-center border border-[#e2e2e5]/50">
+                    <div class="text-[24px] font-bold text-on-surface mb-1" id="stat-total">0</div>
+                    <div class="text-[10px] text-on-surface-variant uppercase font-semibold">សរុប</div>
+                </div>
+            </div>
+
+            <!-- Wrong Answers Review Section -->
+            <div>
+                <h3 class="text-[16px] font-bold text-on-surface mb-[12px] flex items-center gap-2">
+                    <span class="material-symbols-outlined text-error text-[20px]">error_circle</span>
+                    ពិនិត្យចម្លើយខុស
+                </h3>
+                
+                <div id="wrong-answers-list" class="space-y-[12px]">
+                    <!-- Injected by JS -->
+                </div>
+
+                <!-- Empty State for Perfect Score -->
+                <div id="perfect-score-msg" class="hidden flex flex-col items-center justify-center py-[32px] text-center opacity-70">
+                    <span class="material-symbols-outlined text-primary text-[48px] mb-2">emoji_events</span>
+                    <p class="text-[14px] text-on-surface-variant">អបអរសាទរ! អ្នកបានចម្លើយតរូវទាំងអស់។</p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+</div>
+
+<script>
+    // --- BACLL GRADING LOGIC ---
+    function getBacllGrade(score) {
+        if (score >= 90) return { grade: 'A', label: 'Excellent', color: 'bg-green-600', msg: 'អស្ចារ្យ! អ្នកមានចំណេះដឹងល្អឥតខ្ចោះ។' };
+        if (score >= 80) return { grade: 'B', label: 'Good', color: 'bg-blue-600', msg: 'ល្អណាស់! បន្តអភិវឌ្ឍខ្លួនបន្ថែមទៀត។' };
+        if (score >= 70) return { grade: 'C', label: 'Fair', color: 'bg-yellow-600', msg: 'ល្អគួរសម។ ត្រូវខិតខំប្រឹងបរែងបន្ថែម។' };
+        if (score >= 60) return { grade: 'D', label: 'Pass', color: 'bg-orange-600', msg: 'ជាប់។ ត្ូវពិនិត្យមើលចំណុចខ្វះខាត។' };
+        if (score >= 50) return { grade: 'E', label: 'Weak', color: 'bg-red-500', msg: 'ខ្សោយ។ ត្រូវរៀនសូត្របន្ថែមជាបន្ទាន់។' };
+        return { grade: 'F', label: 'Fail', color: 'bg-red-700', msg: 'ធ្លាក់។ សូមកុំបោះបង់ ត្រូវរៀនសូត្រឡើងវិញ។' };
+    }
+
+    // --- FETCH & RENDER RESULTS ---
+    async function loadResults() {
+        const loadingEl = document.getElementById('loading-state');
+        const resultsEl = document.getElementById('results-content');
+        
+        try {
+            // Fetch from your Python backend
+            const response = await fetch('http://127.0.0.1:5000/api/quiz-results'); 
+            const data = await response.json();
+            
+            // Fallback mock data if backend is unreachable (for testing)
+            const resultData = data.results || {
+                score: 75, total: 20, correct: 15, wrong: 5,
+                wrongAnswers: [
+                    { q: "តើឆ្នាំណាដែលកម្ពុជាទទួលបានឯករាជយ?", userAns: "1953", correctAns: "1953", explanation: "កម្ពុជាទទួលបានឯករាជ្យពីបារាំងនៅថ្ងៃទី 9 ខែវិច្ឆិកា ឆ្នាំ 1953។" },
+                    { q: "រាជធានីរបស់ខ្មែរក្ហមគឺ?", userAns: "ភ្នំពេញ", correctAns: "អង្គរ", explanation: "អង្គរធ្លាប់ជារាជធានីដ៏ធំបំផុតរបស់ចក្រភពខ្មែរ។" }
+                ]
+            };
+
+            renderDashboard(resultData);
+            loadingEl.classList.add('hidden');
+            resultsEl.classList.remove('hidden');
+            
+        } catch (error) {
+            console.error("Failed to load results:", error);
+            loadingEl.innerHTML = `<p class="text-error text-[14px]">មានបញ្ហាកនុងការទាញយកទិន្នន័យ។<br>សូមព្យាយាមម្តងទៀត។</p>`;
+        }
+    }
+
+    function renderDashboard(data) {
+        const gradeInfo = getBacllGrade(data.score);
+        
+        // Update Grade Card
+        const card = document.getElementById('grade-card');
+        card.className = `rounded-2xl p-[24px] text-white shadow-xl flex flex-col items-center text-center relative overflow-hidden ${gradeInfo.color}`;
+        document.getElementById('score-display').textContent = `${data.score}%`;
+        document.getElementById('grade-badge').textContent = `Grade ${gradeInfo.grade} (${gradeInfo.label})`;
+        document.getElementById('grade-message').textContent = gradeInfo.msg;
+
+        // Update Stats
+        document.getElementById('stat-correct').textContent = data.correct;
+        document.getElementById('stat-wrong').textContent = data.wrong;
+        document.getElementById('stat-total').textContent = data.total;
+
+        // Render Wrong Answers Accordion
+        const listContainer = document.getElementById('wrong-answers-list');
+        const perfectMsg = document.getElementById('perfect-score-msg');
+        
+        if (!data.wrongAnswers || data.wrongAnswers.length === 0) {
+            listContainer.innerHTML = '';
+            perfectMsg.classList.remove('hidden');
+            return;
+        }
+
+        perfectMsg.classList.add('hidden');
+        listContainer.innerHTML = data.wrongAnswers.map((item, index) => `
+            <div class="bg-surface-container-lowest rounded-xl border border-[#e2e2e5]/50 overflow-hidden">
+                <button onclick="toggleAccordion(${index})" class="w-full flex items-start justify-between p-[16px] text-left active:bg-surface-container/50 transition-colors">
+                    <div class="flex-1 pr-4">
+                        <span class="text-[10px] font-bold text-error uppercase tracking-wide mb-1 block">ចម្លើយខុស #${index + 1}</span>
+                        <p class="text-[14px] font-bold text-on-surface leading-snug">${item.q}</p>
+                    </div>
+                    <span id="chevron-${index}" class="material-symbols-outlined text-on-surface-variant chevron mt-1">expand_more</span>
+                </button>
+                
+                <div id="accordion-${index}" class="accordion-content bg-surface-container/30">
+                    <div class="p-[16px] pt-0 space-y-[12px] text-[13px]">
+                        <div class="flex items-start gap-2">
+                            <span class="material-symbols-outlined text-error text-[16px] mt-0.5 shrink-0">close</span>
+                            <div>
+                                <span class="text-on-surface-variant block text-[10px] uppercase font-semibold mb-0.5">ចម្លើយរបស់អ្នក</span>
+                                <span class="text-error font-medium line-through decoration-2">${item.userAns}</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex items-start gap-2">
+                            <span class="material-symbols-outlined text-green-600 text-[16px] mt-0.5 shrink-0">check_circle</span>
+                            <div>
+                                <span class="text-on-surface-variant block text-[10px] uppercase font-semibold mb-0.5">ចម្លើយត្រឹមត្រូវ</span>
+                                <span class="text-green-700 font-bold">${item.correctAns}</span>
+                            </div>
+                        </div>
+
+                        ${item.explanation ? `
+                        <div class="mt-2 p-[12px] bg-white/60 rounded-lg border border-[#e2e2e5]/50">
+                            <span class="text-on-surface-variant block text-[10px] uppercase font-semibold mb-1">ការពន្យល់</span>
+                            <p class="text-on-surface leading-relaxed">${item.explanation}</p>
+                        </div>
+                        ` : ''}
+                    </div>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    // --- ACCORDION TOGGLE ---
+    window.toggleAccordion = function(index) {
+        const content = document.getElementById(`accordion-${index}`);
+        const chevron = document.getElementById(`chevron-${index}`);
+        
+        const isOpen = content.classList.contains('open');
+        
+        // Close all others (optional - remove this block if you want multiple open)
+        document.querySelectorAll('.accordion-content').forEach(el => el.classList.remove('open'));
+        document.querySelectorAll('.chevron').forEach(el => el.classList.remove('rotate'));
+        
+        if (!isOpen) {
+            content.classList.add('open');
+            chevron.classList.add('rotate');
+        }
+    };
+
+    // Initialize
+    document.addEventListener('DOMContentLoaded', loadResults);
+</script>
+</body>
+</html>

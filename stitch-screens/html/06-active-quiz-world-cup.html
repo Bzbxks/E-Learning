@@ -1,0 +1,250 @@
+html
+<html class="light" lang="km">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>កម្រងសំណួរសកម្ម - កំណត់ត្រាការប្រកួតបាល់ទាត់ពិភពលោក</title>
+<link href="https://fonts.googleapis.com/css2?family=Battambang&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface": "#f9f9fc",
+            "surface-dim": "#d9dadd",
+            "surface-bright": "#f9f9fc",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#f3f3f6",
+            "surface-container": "#edeef1",
+            "surface-container-high": "#e8e8eb",
+            "surface-container-highest": "#e2e2e5",
+            "on-surface": "#1a1c1e",
+            "on-surface-variant": "#484555",
+            "inverse-surface": "#2f3133",
+            "inverse-on-surface": "#f0f0f3",
+            "outline": "#797586",
+            "outline-variant": "#c9c4d7",
+            "surface-tint": "#613ede",
+            "primary": "#5e3bdb",
+            "on-primary": "#ffffff",
+            "primary-container": "#7858f5",
+            "on-primary-container": "#fffbff",
+            "inverse-primary": "#cabeff",
+            "secondary": "#005db7",
+            "on-secondary": "#ffffff",
+            "secondary-container": "#4793fd",
+            "on-secondary-container": "#002b5b",
+            "tertiary": "#aa2d32",
+            "on-tertiary": "#ffffff",
+            "tertiary-container": "#cc4548",
+            "on-tertiary-container": "#fffbff",
+            "error": "#ba1a1a",
+            "on-error": "#ffffff",
+            "error-container": "#ffdad6",
+            "on-error-container": "#93000a",
+            "primary-fixed": "#e6deff",
+            "primary-fixed-dim": "#cabeff",
+            "on-primary-fixed": "#1c0062",
+            "on-primary-fixed-variant": "#481bc6",
+            "secondary-fixed": "#d6e3ff",
+            "secondary-fixed-dim": "#a9c7ff",
+            "on-secondary-fixed": "#001b3d",
+            "on-secondary-fixed-variant": "#00468c",
+            "tertiary-fixed": "#ffdad8",
+            "tertiary-fixed-dim": "#ffb3b0",
+            "on-tertiary-fixed": "#410006",
+            "on-tertiary-fixed-variant": "#8c1520",
+            "background": "#f9f9fc",
+            "on-background": "#1a1c1e",
+            "surface-variant": "#e2e2e5"
+          },
+          borderRadius: {
+            "sm": "0.25rem",
+            "DEFAULT": "0.5rem",
+            "md": "0.75rem",
+            "lg": "1rem",
+            "xl": "1.5rem",
+            "full": "9999px"
+          },
+          spacing: {
+            "base": "4px",
+            "xs": "8px",
+            "sm": "12px",
+            "md": "16px",
+            "lg": "24px",
+            "xl": "32px",
+            "container-margin": "20px",
+            "gutter": "16px"
+          },
+          fontFamily: {
+            "plus-jakarta": ["Battambang"]
+          }
+        }
+      }
+    }</script>
+<style>
+    body {
+      -webkit-tap-highlight-color: transparent;
+      scroll-behavior: smooth;
+      font-family: 'Battambang', sans-serif;
+    }
+
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+
+    .premium-shadow {
+      box-shadow: 0 10px 25px -5px rgba(124, 93, 250, 0.08), 0 8px 20px -6px rgba(124, 93, 250, 0.04);
+    }
+
+    .inner-glow {
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.4);
+    }
+
+    .primary-glow {
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 4px 12px rgba(94, 59, 219, 0.2);
+    }
+
+    .hide-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .hide-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+<link href="https://fonts.googleapis.com/css2?family=Battambang&amp;display=swap" rel="stylesheet"/><style>title { font-family: 'Battambang', sans-serif; }</style><style>h1, h2, h3, h4, h5, h6, title { font-family: 'Battambang', sans-serif; font-weight: bold; }</style></head>
+<body class="bg-surface-container-low text-on-surface antialiased flex justify-center min-h-screen">
+<div class="w-full max-w-md bg-background relative flex flex-col min-h-screen shadow-2xl border-x border-surface-variant/20 pb-24 overflow-y-auto hide-scrollbar" id="app-shell-container">
+ បឋមកថា / របារវឌ្ឍនភាព 
+<header class="sticky top-0 z-40 bg-background/80 backdrop-blur-md px-container-margin py-md w-full max-w-md mx-auto">
+<div class="flex justify-between items-center mb-xs">
+<button class="w-10 h-10 flex items-center justify-center hover:bg-surface-variant/20 rounded-full transition-transform active:scale-95" onclick="location.href='02-study-quizzes.html'">
+<span class="material-symbols-outlined text-primary">close</span>
+</button>
+<div class="flex items-center gap-xs bg-primary-fixed/30 px-3 py-1 rounded-full text-primary text-label-md">
+<span class="material-symbols-outlined text-[14px]">timer</span>
+<span id="timer">១៤:៥៩</span>
+</div>
+<span class="font-headline-sm text-headline-sm text-primary" id="question-tracker">៣/១០</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full transition-all duration-300" id="progress-bar" style="width:30%">
+</div>
+</div>
+</header>
+<main class="px-container-margin mt-md">
+ កាតសំណួរ 
+<section class="mb-lg">
+<div class="bg-surface-container-lowest p-lg rounded-[28px] custom-shadow min-h-[160px] flex flex-col justify-center relative overflow-hidden">
+<div class="absolute -right-8 -bottom-8 opacity-10 pointer-events-none">
+<span class="material-symbols-outlined text-[120px] text-primary">emoji_events</span>
+</div>
+<span class="font-label-md text-label-md text-primary uppercase tracking-wider mb-2">ការប្រកួតបាល់ទាត់ពិភពលោក
+            កត់ត្រា</span>
+<h2 class="font-headline-md text-headline-md text-on-surface leading-snug" id="question-text">
+            តើ​ប្រទេស​ណា​ដែល​មាន​កំណត់ត្រា​ឈ្នះ​ពាន FIFA World Cup ច្រើន​ជាង​គេ?
+          </h2>
+</div>
+</section>
+ បញ្ជីជម្រើស 
+<section class="space-y-sm" id="options-container">
+ ជម្រើស ក 
+<button class="w-full bg-surface-container-lowest hover:bg-surface-variant/10 border-2 border-transparent p-md rounded-[20px] custom-shadow flex items-center justify-between text-left active:scale-[0.99] transition-all" onclick="selectOption(this, 'A')">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 bg-surface-container-high rounded-xl flex items-center justify-center text-on-surface">
+              ក</div>
+<span class="font-body-lg text-body-lg text-on-surface">អាល្លឺម៉ង់</span>
+</div>
+<span class="material-symbols-outlined opacity-0 text-primary">roundabout</span>
+</button>
+ ជម្រើស ខ 
+<button class="w-full bg-surface-container-lowest hover:bg-surface-variant/10 border-2 border-transparent p-md rounded-[20px] custom-shadow flex items-center justify-between text-left active:scale-[0.99] transition-all" onclick="selectOption(this, 'B')">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 bg-surface-container-high rounded-xl flex items-center justify-center text-on-surface">
+              ខ</div>
+<span class="font-body-lg text-body-lg text-on-surface">ប្រទេសអ៊ីតាលី</span>
+</div>
+<span class="material-symbols-outlined opacity-0 text-primary">roundabout</span>
+</button>
+ ជម្រើស គ 
+<button class="w-full bg-surface-container-lowest hover:bg-surface-variant/10 border-2 border-transparent p-md rounded-[20px] custom-shadow flex items-center justify-between text-left active:scale-[0.99] transition-all" onclick="selectOption(this, 'C')">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 bg-surface-container-high rounded-xl flex items-center justify-center text-on-surface">
+              គ</div>
+<span class="font-body-lg text-body-lg text-on-surface">ប្រេស៊ីល</span>
+</div>
+<span class="material-symbols-outlined opacity-0 text-primary">roundabout</span>
+</button>
+ ជម្រើស ឃ 
+<button class="w-full bg-surface-container-lowest hover:bg-surface-variant/10 border-2 border-transparent p-md rounded-[20px] custom-shadow flex items-center justify-between text-left active:scale-[0.99] transition-all" onclick="selectOption(this, 'D')">
+<div class="flex items-center gap-md">
+<div class="w-10 h-10 bg-surface-container-high rounded-xl flex items-center justify-center text-on-surface">
+              ឃ</div>
+<span class="font-body-lg text-body-lg text-on-surface">អាហ្សង់ទីន</span>
+</div>
+<span class="material-symbols-outlined opacity-0 text-primary">roundabout</span>
+</button>
+</section>
+ សកម្មភាពរុករក 
+<section class="mt-lg">
+<button class="w-full py-4 bg-primary/40 text-on-primary rounded-2xl font-headline-sm text-headline-sm flex items-center justify-center gap-xs cursor-not-allowed transition-all duration-200" disabled="" id="next-btn" onclick="nextQuestion()">
+          បញ្ជូនចម្លើយ
+          <span class="material-symbols-outlined">arrow___forward</span>
+</button>
+</section>
+</main>
+<script>
+      let selectedButton = null;
+      let selectedVal = null;
+      const nextBtn = document.getElementById('next-btn');
+
+      function selectOption(btn, val) {
+        // Clear previous selections
+        document.querySelectorAll('#options-container button').forEach(b => {
+          b.classList.remove('border-primary', 'bg-primary-fixed/10');
+          b.classList.add('bg-surface-container-lowest');
+          b.querySelector('.material-symbols-outlined').classList.add('opacity-0');
+        });
+
+        // Apply selection
+        selectedButton = btn;
+        selectedVal = val;
+        btn.classList.add('border-primary', 'bg-primary-fixed/10');
+        btn.classList.remove('bg-surface-container-lowest');
+        btn.querySelector('.material-symbols-outlined').classList.remove('opacity-0');
+
+        // Enable Next button
+        nextBtn.disabled = false;
+        nextBtn.classList.remove('bg-primary/40', 'cursor-not-allowed');
+        nextBtn.classList.add('bg-primary', 'active:scale-95');
+      }
+
+      function nextQuestion() {
+        if (selectedVal === 'C') {
+          alert("Correct! Brazil has won 5 FIFA World Cups.");
+        } else {
+          alert("Incorrect. The correct answer was Brazil (5 times).");
+        }
+        // Proceed / reset
+        location.reload();
+      }
+
+      // Timer Countdown
+      let time = 900; // 15 mins
+      setInterval(() => {
+        if (time > 0) {
+          time--;
+          let m = Math.floor(time / 60);
+          let s = time % 60;
+          document.getElementById('timer').textContent = `${m}:${s < 10 ? '0' : ''}${s}`;
+        }
+      }, 1000);
+    </script>
+</div>
+</body>
+</html>

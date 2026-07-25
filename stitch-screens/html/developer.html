@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html class="dark" lang="km">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>About Developer - JJ</title>
+    <!-- Fonts: Battambang for Khmer, JetBrains Mono for Hacker vibe -->
+    <link href="https://fonts.googleapis.com/css2?family=Battambang&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <style>
+        body { 
+            font-family: 'Battambang', sans-serif; 
+            background-color: #0f1115; 
+            color: #e2e2e5; 
+        }
+        .font-mono { font-family: 'JetBrains Mono', monospace; }
+        .terminal-glow { text-shadow: 0 0 10px rgba(94, 59, 219, 0.5); }
+        .card-bg { background-color: #1a1c1e; border: 1px solid #2f3133; }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0f1115; }
+        ::-webkit-scrollbar-thumb { background: #2f3133; border-radius: 3px; }
+    </style>
+</head>
+<body class="flex justify-center min-h-screen">
+    <div class="w-full max-w-md bg-[#0f1115] relative flex flex-col min-h-screen pb-24">
+        
+        <!-- Header -->
+        <header class="flex items-center gap-sm px-5 py-6 sticky top-0 z-50 bg-[#0f1115]/90 backdrop-blur-md border-b border-white/5">
+            <a href="10-study-library-dashboard.html" class="p-2 hover:bg-white/10 rounded-full transition-colors">
+                <span class="material-symbols-outlined text-white">arrow_back</span>
+            </a>
+            <h1 class="text-[18px] font-bold text-white">Developer Profile</h1>
+        </header>
+
+        <main class="px-5 space-y-lg pt-6">
+            <!-- Hero Profile -->
+            <div class="flex flex-col items-center text-center">
+                <div class="w-24 h-24 rounded-full overflow-hidden border-2 border-primary shadow-[0_0_20px_rgba(94,59,219,0.4)] mb-4 relative">
+                    <img src="../images/jj.jpg" alt="JJ Avatar" class="w-full h-full object-cover">
+                    <!-- Status Dot -->
+                    <div class="absolute bottom-1 right-1 w-4 h-4 bg-green-500 border-2 border-[#0f1115] rounded-full"></div>
+                </div>
+                <h2 class="text-[24px] font-bold text-white terminal-glow">JJ</h2>
+                <p class="text-primary font-mono text-[12px] mt-1">&lt;Junior_Low_Level_Dev /&gt;</p>
+                <p class="text-gray-400 text-[13px] mt-3 max-w-[85%] leading-relaxed">
+                    2+ years of experience in systems internals, reverse engineering, and building high-performance tools. Passionate about clean code and complex architectures.
+                </p>
+            </div>
+
+            <!-- Tech Stack (Terminal Style) -->
+            <div class="card-bg rounded-xl p-5 shadow-lg">
+                <h3 class="text-[14px] font-mono text-primary mb-4 flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[16px]">terminal</span>
+                    ./skills --list
+                </h3>
+                <div class="grid grid-cols-2 gap-3 text-[12px] font-mono">
+                    <div class="bg-black/40 p-3 rounded border border-white/5 hover:border-primary/50 transition-colors">
+                        <span class="text-green-400 mr-2">●</span> C / C++
+                    </div>
+                    <div class="bg-black/40 p-3 rounded border border-white/5 hover:border-primary/50 transition-colors">
+                        <span class="text-green-400 mr-2">●</span> MASM / NASM
+                    </div>
+                    <div class="bg-black/40 p-3 rounded border border-white/5 hover:border-primary/50 transition-colors">
+                        <span class="text-green-400 mr-2">●</span> Python & Lua
+                    </div>
+                    <div class="bg-black/40 p-3 rounded border border-white/5 hover:border-primary/50 transition-colors">
+                        <span class="text-green-400 mr-2">●</span> Reverse Eng.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tools & Expertise -->
+            <div class="card-bg rounded-xl p-5 shadow-lg mt-8">
+    <h3 class="text-[14px] font-bold text-white mb-4 flex items-center gap-2">
+        <span class="material-symbols-outlined text-primary">build</span>
+        Tools & Expertise
+    </h3>
+    <div class="space-y-4">
+        <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded bg-white/5 flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-gray-400 text-[18px]">memory</span>
+            </div>
+            <div>
+                <p class="text-[13px] text-white font-semibold">Memory Operations</p>
+                <p class="text-[11px] text-gray-500 mt-0.5">Hooking, Injection, Pointer Chains, Heap Analysis</p>
+            </div>
+        </div>
+        <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded bg-white/5 flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-gray-400 text-[18px]">bug_report</span>
+            </div>
+            <div>
+                <p class="text-[13px] text-white font-semibold">Debugging & Analysis</p>
+                <p class="text-[11px] text-gray-500 mt-0.5">x64dbg, IDA Pro, WinDbg, Cheat Engine</p>
+            </div>
+        </div>
+        <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded bg-white/5 flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-gray-400 text-[18px]">dns</span>
+            </div>
+            <div>
+                <p class="text-[13px] text-white font-semibold">Platform Internals</p>
+                <p class="text-[11px] text-gray-500 mt-0.5">Windows Kernel, PE Format, SSDT, Syscalls</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+            <!-- Contact / Telegram -->
+           <a href="https://t.me/jj_jame" target="_blank" class="block bg-[#0088cc] hover:bg-[#0077b5] text-white p-4 rounded-xl flex items-center justify-center gap-2 transition-all active:scale-95 shadow-lg shadow-[#0088cc]/20 group mt-8">
+    <svg class="w-5 h-5 group-hover:rotate-12 transition-transform" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"></path></svg>
+    <span class="font-bold text-[14px]">Contact on Telegram</span>
+</a>
+            
+            <p class="text-center text-[10px] text-gray-600 font-mono mt-4">
+                System.exit(0);
+            </p>
+        </main>
+    </div>
+</body>
+</html>
